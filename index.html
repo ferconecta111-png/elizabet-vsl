@@ -683,6 +683,22 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
     .btn-pair { flex-direction: column; align-items: center; }
   }
 
+  /* SEO 4-dic-2026: intro, bajada de testimonios, título de precios y modalidades */
+  .intro-seo { padding: 48px 0; }
+  .intro-seo p { font-size: 16.5px; max-width: 74ch; margin: 0; color: var(--text); }
+  @media (max-width: 640px) { .intro-seo { padding: 30px 0; } .intro-seo p { font-size: 15px; } }
+  .testi-bajada { margin: -10px 0 4px; font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 17px; color: var(--gold-tint); }
+  @media (max-width: 640px) { .testi-bajada { margin-top: -4px; font-size: 15px; } }
+  .pkg-single h2.tit-precios { text-align: center; max-width: 30ch; margin: 18px auto 34px; }
+  @media (max-width: 640px) { .pkg-single h2.tit-precios { margin: 10px auto 22px; } }
+  .band.tint-gold.metodo-band h2.tit { color: var(--navy-deep); margin: 4px 0 0; }
+  .modalidades { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 14px; font-size: 14.5px; font-weight: 700; color: var(--navy-deep); }
+  .modalidades .mod { display: inline-flex; align-items: center; gap: 7px; }
+  .modalidades svg { width: 19px; height: 19px; color: var(--gold-deep); flex: none; }
+  .modalidades .sep { color: var(--gold); }
+  .modalidades .mod-nota { flex-basis: 100%; font-weight: 500; font-size: 13.5px; color: var(--text-faint); }
+  @media (max-width: 640px) { .modalidades { font-size: 13.5px; } .modalidades .sep { display: none; } .modalidades .mod { flex-basis: 100%; } }
+
   footer.note {
     padding: 26px 0 52px; background: var(--bg);
     font-size: 12.5px; color: var(--text-faint); text-align: center;
@@ -779,16 +795,25 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
     </div>
   </header>
 
+  <section class="band cream intro-seo" id="terapia-online">
+    <div class="wrap">
+      <h2 class="tit">Terapia psicológica online con Elizabet García Duque</h2>
+      <p>Soy Elizabet García Duque, psicóloga y magíster en Psicología Clínica, con 14 años de experiencia y tarjeta profesional T.P. 150109. Vivo en Medellín y atiendo solo en línea, por videollamada y en español, a personas de Estados Unidos, Colombia y otros países. Ofrezco terapia individual para personas adultas, terapia de pareja y terapia para niños. Trabajamos temas como ansiedad, depresión, dependencia emocional, autoexigencia, duelo, apego, autoestima, poner límites y lo que aprendiste en la infancia, para que entiendas tus patrones y practiques otras formas de responder.</p>
+    </div>
+  </section>
+
   <section class="band tint-navy" id="pasando">
     <div class="wrap">
       <p class="eyebrow-sm c-navy"><span class="dash" style="background:var(--navy);"></span>¿Te ha pasado esto?</p>
-      <h2 class="tit">Quizás esto te está pasando</h2>
+      <h2 class="tit">Quizás esto te está pasando: ansiedad, culpa, autoexigencia y límites que cuestan</h2>
       <ul class="para-lista">
-        <li><span class="check">✓</span>Sabes lo que deberías hacer, pero aún así sigues repitiendo lo mismo.</li>
+        <li><span class="check">✓</span>Sabes lo que deberías hacer, pero aun así sigues repitiendo lo mismo.</li>
         <li><span class="check">✓</span>Sabes que poner límites, descansar o confiar te haría bien — pero la culpa o el miedo terminan ganando.</li>
         <li><span class="check">✓</span>Lo que viviste en tu infancia o adolescencia parece repetirse una y otra vez, en distintas partes de tu vida.</li>
-        <li><span class="check">✓</span>Te sientes ansioso o deprimido la mayor parte del tiempo y no sabes qué hacer con esto.</li>
+        <li><span class="check">✓</span>Sientes ansiedad o tristeza la mayor parte del tiempo y no sabes qué hacer con eso.</li>
         <li><span class="check">✓</span>La conexión contigo, con otros y el merecimiento se siente como un circuito que no fluye.</li>
+        <li><span class="check">✓</span>Con tu pareja terminan en la misma discusión una y otra vez.</li>
+        <li><span class="check">✓</span>Te preocupa cómo está tu hijo o tu hija y no sabes cómo acompañarle.</li>
       </ul>
       <p style="margin-top: 22px; font-size: 15.5px; color: var(--navy-deep);"><b>Saberlo no siempre es suficiente. Y no significa que te falte voluntad.</b><br>A veces significa que hay algo más profundo que necesita ser comprendido, regulado y transformado.</p>
     </div>
@@ -797,13 +822,13 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
   <section class="video" id="video">
     <div class="wrap wrap-video" style="text-align: center; padding-bottom: 6px;">
       <p class="eyebrow-sm c-gold"><span class="dash" style="background:var(--gold);"></span>Antes de contarte cómo trabajo</p>
-      <h2 class="tit">Quiero que me conozcas</h2>
+      <h2 class="tit">Quiero que me conozcas antes de tu primera sesión online</h2>
       <p style="color: var(--text-faint); font-size: 15.5px; max-width: 56ch; margin: 0 auto 8px;">Elegir a tu terapeuta va mucho más allá de los títulos. Importa cómo te escucha, cómo mira la vida y cómo te hace sentir. Por eso quiero que me conozcas antes de decidir.</p>
     </div>
     <div class="wrap wrap-video">
       <div class="video-glow">
         <div class="video-frame">
-          <video src="VSL-Elizabet-final.mp4" controls preload="metadata" poster="portada-vsl-nueva.jpg"></video>
+          <video src="VSL-Elizabet-final.mp4" controls preload="metadata" poster="portada-vsl-nueva.jpg" aria-label="Video de presentación de Elizabet García Duque, psicóloga clínica, terapia online en español"></video>
         </div>
       </div>
     </div>
@@ -812,7 +837,8 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
   <section class="band dark">
     <div class="wrap">
       <p class="eyebrow-sm"><span class="dash" style="background:var(--gold);"></span>Lo que dicen quienes ya vivieron el proceso</p>
-      <h2 class="tit">Lo que ocurre cuando empiezas a mirarte diferente</h2>
+      <h2 class="tit">Testimonios de terapia online en español desde 9 países</h2>
+      <p class="testi-bajada">Lo que ocurre cuando empiezas a mirarte diferente</p>
     </div>
     <div class="wrap testi-fila">
       <div class="testi-video-fija">
@@ -851,14 +877,14 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
       <div class="marquee-track">
         <div class="testi"><img loading="lazy" class="testi-photo" src="testi-francisca-jesus-diaz.jpg" alt="Francisca Jesús Díaz"><div><p class="txt">"Gracias a Elizabet! Para mí este acompañamiento ha supuesto poder arrojar luz a conflictos que arrastraba hace mucho tiempo, hacerme responsable de mi bienestar emocional y recuperar mi propio poder personal."</p><p class="who">Francisca Jesús Díaz · Chile</p></div></div>
         <div class="testi"><img loading="lazy" class="testi-photo" src="testi-isabela-villa.jpg" alt="Isabela Villa"><div><p class="txt">"Con Elizabet la experiencia ha sido maravillosa, me ha guiado de una manera muy bonita para conocerme a mí misma, conectarme más con mi ser y mis verdaderos propósitos."</p><p class="who">Isabela Villa · Colombia</p></div></div>
-        <div class="testi"><img loading="lazy" class="testi-photo" src="testi-maricela-arteaga.jpg" alt="Maricela Arteaga"><div><p class="txt">"Estoy súper a gusto con Elizabet, sabe mucho de autoestima, amor propio y del pasado. Me está ayudando a conocerme más y curar mis heridas de la infancia."</p><p class="who">Maricela Arteaga · Bélgica</p></div></div>
+        <div class="testi"><img loading="lazy" class="testi-photo" src="testi-maricela-arteaga.jpg" alt="Maricela Arteaga"><div><p class="txt">"Estoy súper a gusto con Elizabet, sabe mucho de autoestima, amor propio y del pasado. Me está ayudando a conocerme más […]"</p><p class="who">Maricela Arteaga · Bélgica</p></div></div>
         <div class="testi"><img loading="lazy" class="testi-photo" src="testi-alexandra-barrios.jpg" alt="Alexandra Barrios"><div><p class="txt">"Desde mi primer encuentro con Elizabet, han surgido muchos cambios positivos en mi vida. Cada vez que la veo me escucha, me redirecciona y me motiva a mejorar."</p><p class="who">Alexandra Barrios · Estados Unidos</p></div></div>
         <div class="testi"><span class="testi-initials">VV</span><div><p class="txt">"Me ayudó a ordenar mis pensamientos y emociones y gracias a eso pude avanzar en varios aspectos de mi vida."</p><p class="who">Victoria Vélez · Perú</p></div></div>
         <div class="testi"><span class="testi-initials">AS</span><div><p class="txt">"Con su cercanía y sabiduría me guio para orientar mi vida y calmar fuertes niveles de ansiedad."</p><p class="who">Andrea Santamaría · España</p></div></div>
         <!-- duplicado para el loop infinito -->
         <div class="testi" aria-hidden="true"><img loading="lazy" class="testi-photo" src="testi-francisca-jesus-diaz.jpg" alt=""><div><p class="txt">"Gracias a Elizabet! Para mí este acompañamiento ha supuesto poder arrojar luz a conflictos que arrastraba hace mucho tiempo, hacerme responsable de mi bienestar emocional y recuperar mi propio poder personal."</p><p class="who">Francisca Jesús Díaz · Chile</p></div></div>
         <div class="testi" aria-hidden="true"><img loading="lazy" class="testi-photo" src="testi-isabela-villa.jpg" alt=""><div><p class="txt">"Con Elizabet la experiencia ha sido maravillosa, me ha guiado de una manera muy bonita para conocerme a mí misma, conectarme más con mi ser y mis verdaderos propósitos."</p><p class="who">Isabela Villa · Colombia</p></div></div>
-        <div class="testi" aria-hidden="true"><img loading="lazy" class="testi-photo" src="testi-maricela-arteaga.jpg" alt=""><div><p class="txt">"Estoy súper a gusto con Elizabet, sabe mucho de autoestima, amor propio y del pasado. Me está ayudando a conocerme más y curar mis heridas de la infancia."</p><p class="who">Maricela Arteaga · Bélgica</p></div></div>
+        <div class="testi" aria-hidden="true"><img loading="lazy" class="testi-photo" src="testi-maricela-arteaga.jpg" alt=""><div><p class="txt">"Estoy súper a gusto con Elizabet, sabe mucho de autoestima, amor propio y del pasado. Me está ayudando a conocerme más […]"</p><p class="who">Maricela Arteaga · Bélgica</p></div></div>
         <div class="testi" aria-hidden="true"><img loading="lazy" class="testi-photo" src="testi-alexandra-barrios.jpg" alt=""><div><p class="txt">"Desde mi primer encuentro con Elizabet, han surgido muchos cambios positivos en mi vida. Cada vez que la veo me escucha, me redirecciona y me motiva a mejorar."</p><p class="who">Alexandra Barrios · Estados Unidos</p></div></div>
         <div class="testi" aria-hidden="true"><span class="testi-initials">VV</span><div><p class="txt">"Me ayudó a ordenar mis pensamientos y emociones y gracias a eso pude avanzar en varios aspectos de mi vida."</p><p class="who">Victoria Vélez · Perú</p></div></div>
         <div class="testi" aria-hidden="true"><span class="testi-initials">AS</span><div><p class="txt">"Con su cercanía y sabiduría me guio para orientar mi vida y calmar fuertes niveles de ansiedad."</p><p class="who">Andrea Santamaría · España</p></div></div>
@@ -870,6 +896,7 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
 
   <div class="pkg-single" id="ofertas">
     <div class="wrap">
+      <h2 class="tit tit-precios">Precio de la terapia online: sesión individual y paquete de 3 sesiones</h2>
       <div class="pkg-grid">
         <div class="pkg-card">
           <h3>Sesión individual</h3>
@@ -880,7 +907,7 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
         <div class="pkg-card destacado">
           <span class="badge">El más elegido</span>
           <h3>Paquete de 3 sesiones</h3>
-          <p class="desc">El proceso completo, acompañándote de principio a fin.</p>
+          <p class="desc">Tres sesiones para darle continuidad a tu proceso.</p>
           <p class="precio">$203 USD</p>
           <p class="ahorro">USD 67,67 por sesión · ahorras USD 22</p>
           <a class="btn-pkg" href="https://checkout.bold.co/payment/LNK_B5JLQPEKIU" data-producto-bold="eli_paquete_x3" data-producto-label="Paquete de 3 sesiones — $203 USD" target="_blank" rel="noopener">Agendar y pagar</a>
@@ -889,25 +916,22 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
       <p style="margin: 20px 0 0; font-size: 12px; color: var(--text-faint); opacity: 0.85; text-align: center;">Precios en dólares (USD). Si tu tarjeta es de otro país o está en otra moneda, tu banco puede aplicar un cargo por conversión.</p>
       <p class="rescate-pago">¿Tu tarjeta no pasó o no te deja pagar desde Instagram? Ábrelo en tu navegador o <a href="https://wa.me/573004145891?text=Hola%20Elizabet%2C%20intent%C3%A9%20pagar%20mi%20sesi%C3%B3n%20y%20la%20tarjeta%20no%20pas%C3%B3.%20%C2%BFMe%20env%C3%ADas%20otra%20forma%20de%20pago%3F" target="_blank" rel="noopener">escríbeme por WhatsApp</a> y te envío otra forma de pago.</p>
     </div>
-    <!-- FALTA: política de cancelación de citas y duración del tiempo disponible tras la compra —
-         Elizabeth pidió agregarla en condiciones del servicio, pero no dio el texto/valores exactos.
-         Pendiente de Fernanda antes de publicar esta parte. -->
   </div>
 
   <section class="band tint-gold">
     <div class="wrap">
       <p class="eyebrow-sm c-gold"><span class="dash" style="background:#fff5e4;"></span>Quién te acompaña</p>
-      <h2 class="tit">Soy Elizabet García Duque</h2>
+      <h2 class="tit">Soy Elizabet García Duque, psicóloga clínica</h2>
       <div class="bio-layout">
         <div class="bio-photo">
           <picture>
             <source type="image/avif" srcset="fotos-nuevas/eli-bio-recorte-360.avif 360w, fotos-nuevas/eli-bio-recorte-540.avif 540w, fotos-nuevas/eli-bio-recorte-720.avif 720w" sizes="(max-width: 720px) 250px, 300px">
             <source type="image/webp" srcset="fotos-nuevas/eli-bio-recorte-360.webp 360w, fotos-nuevas/eli-bio-recorte-540.webp 540w, fotos-nuevas/eli-bio-recorte-720.webp 720w" sizes="(max-width: 720px) 250px, 300px">
-            <img class="" src="fotos-nuevas/eli-bio-recorte-540.png" width="720" height="928" alt="Elizabet García Duque, Magíster en Psicología Clínica" loading="lazy" decoding="async">
+            <img class="" src="fotos-nuevas/eli-bio-recorte-540.png" width="720" height="928" alt="Elizabet García Duque, psicóloga y magíster en Psicología Clínica, sonriendo con la mano en el mentón" loading="lazy" decoding="async">
           </picture>
         </div>
         <div class="bio-card">
-          <p style="font-size: 13px; line-height: 1.5;"><b>Psicóloga · Magíster en Psicología Clínica · Certificada en Crianza Respetuosa · Diplomada en Neurolingüística y Coaching · Arteterapia.</b></p>
+          <p style="font-size: 13px; line-height: 1.5;"><b>Psicóloga · Magíster en Psicología Clínica · T.P. 150109 · 14 años de experiencia · Certificada en Crianza Respetuosa · Diplomada en Neurolingüística y Coaching · Arteterapia.</b></p>
           <div class="historia-movimientos">
             <details class="mov-detalle">
               <summary class="mov-tit">Yo también tuve que aprender a mirarme</summary>
@@ -936,7 +960,7 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
       <div class="mirada-flex">
         <div class="txt">
           <p class="eyebrow-sm c-gold"><span class="dash" style="background:var(--gold);"></span>Mi mirada terapéutica</p>
-          <h2 class="tit">En sesión no solo hablamos de lo que te pasa. Miramos qué sucede desde adentro.</h2>
+          <h2 class="tit">Mi enfoque clínico: en sesión no solo hablamos de lo que te pasa, miramos qué sucede por dentro</h2>
           <p>Qué evitas, qué repites, qué callas, cómo te proteges y qué racionalizas para no sentir.</p>
         </div>
         <div class="mapa-mental">
@@ -1028,6 +1052,7 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
       <div class="mirada-flex" style="align-items: center;">
         <div class="txt">
           <p class="eyebrow-sm c-gold"><span class="dash" style="background:#fff5e4;"></span>Mi metodología</p>
+          <h2 class="tit">Cómo trabajo en terapia: reconocer, comprender, regular, transformar y elegir</h2>
         </div>
       </div>
       <div class="metodo-camino">
@@ -1088,7 +1113,7 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
   <section class="band tint-gold">
     <div class="wrap">
       <p class="eyebrow-sm c-gold"><span class="dash" style="background:#fff5e4;"></span>Conócela en video</p>
-      <h2 class="tit">Elizabet, más allá de esta página</h2>
+      <h2 class="tit">Elizabet García Duque en video</h2>
     </div>
     <div class="marquee">
       <div class="marquee-track video-track">
@@ -1110,25 +1135,26 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
   <section class="band tint-green">
     <div class="wrap">
       <p class="eyebrow-sm c-green"><span class="dash" style="background:var(--navy);"></span>Cómo te puede acompañar</p>
-      <h2 class="tit">Esto es lo que podemos empezar a trabajar</h2>
+      <h2 class="tit">Terapia individual, de pareja y para niños: lo que podemos trabajar</h2>
+      <p class="modalidades"><span class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Terapia individual para personas adultas</span> <b class="sep">·</b> <span class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Terapia de pareja</span> <b class="sep">·</b> <span class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>Terapia para niños.</span> <span class="mod-nota">Todo online, por videollamada y en español.</span></p>
       <p style="font-size: 12px; color: var(--text-faint); margin: -6px 0 16px;">Toca cada tema para ver más</p>
       <ul class="servicios">
         <li>
           <details class="servicio-item">
             <summary><strong>Tu relación contigo</strong></summary>
-            <span class="topics">Autoestima · amor propio · culpa · vergüenza · hiperexigencia · autocrítica · dificultad para poner límites · dificultad para recibir · merecimiento · relación con el dinero · gestión emocional · regulación emocional · seguridad personal.</span>
+            <span class="topics">Autoestima · amor propio · culpa · vergüenza · autoexigencia e hiperexigencia · autocrítica · dificultad para poner límites · dificultad para recibir · merecimiento · relación con el dinero · gestión emocional · regulación emocional · seguridad personal.</span>
           </details>
         </li>
         <li>
           <details class="servicio-item">
             <summary><strong>Tus vínculos y relaciones</strong></summary>
-            <span class="topics">Dependencia emocional · miedo al abandono · miedo al rechazo · apego · límites · confianza · vulnerabilidad · responsabilidad afectiva · comunicación · conflictos de pareja · patrones que se repiten en las relaciones.</span>
+            <span class="topics">Dependencia emocional · miedo al abandono · miedo al rechazo · apego · límites · confianza · vulnerabilidad · responsabilidad afectiva · comunicación · conflictos de pareja (también en terapia de pareja) · patrones que se repiten en las relaciones.</span>
           </details>
         </li>
         <li>
           <details class="servicio-item">
             <summary><strong>Los patrones que se repiten</strong></summary>
-            <span class="topics">Heridas de infancia · experiencias de adolescencia · patrones familiares · formas aprendidas de protegerte · dificultad para confiar · necesidad de control · complacencia · evitación · autosabotaje · relaciones repetitivas · creencias aprendidas.</span>
+            <span class="topics">Lo que aprendiste en la infancia · experiencias de adolescencia · patrones familiares · formas aprendidas de protegerte · dificultad para confiar · necesidad de control · complacencia · evitación · autosabotaje · relaciones repetitivas · creencias aprendidas.</span>
           </details>
         </li>
         <li>
@@ -1144,7 +1170,7 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
 
 
   <div class="pkg-single pkg-single-dark">
-    <p style="color: var(--gold-tint); font-size: 14px; margin: 0 0 16px;">¿Cómo puedo acompañarte? — Terapia individual: si quieres trabajar profundamente en tu historia, tus patrones, tus emociones y tus vínculos.</p>
+    <p style="color: var(--gold-tint); font-size: 14px; margin: 0 0 16px;">¿Cómo puedo acompañarte? Terapia individual, si quieres trabajar a fondo tu historia, tus patrones, tus emociones y tus vínculos. También terapia de pareja y para niños: escríbeme por WhatsApp para agendarlas.</p>
     <div class="btn-pair">
       <a class="btn-pkg" href="https://checkout.bold.co/payment/LNK_B5JLQPEKIU" data-producto-bold="eli_paquete_x3" data-producto-label="Paquete de 3 sesiones — $203 USD" target="_blank" rel="noopener">Agenda tu paquete de 3 sesiones — $203 USD</a>
       <a class="btn-pkg" href="https://checkout.bold.co/payment/LNK_S262KTVW13" data-producto-bold="eli_individual" data-producto-label="Sesión individual — $75 USD" target="_blank" rel="noopener">Agenda tu sesión individual — $75 USD</a>
@@ -1161,12 +1187,12 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
           <picture>
             <source type="image/avif" srcset="fotos-nuevas/eli-cta-exterior-360.avif 360w, fotos-nuevas/eli-cta-exterior-540.avif 540w, fotos-nuevas/eli-cta-exterior-720.avif 720w" sizes="(max-width: 760px) 230px, 300px">
             <source type="image/webp" srcset="fotos-nuevas/eli-cta-exterior-360.webp 360w, fotos-nuevas/eli-cta-exterior-540.webp 540w, fotos-nuevas/eli-cta-exterior-720.webp 720w" sizes="(max-width: 760px) 230px, 300px">
-            <img class="cta-photo" src="fotos-nuevas/eli-cta-exterior-540.png" width="720" height="871" alt="Elizabet García Duque escribiendo en una libreta, sentada al aire libre" loading="eager" fetchpriority="low" decoding="async">
+            <img class="cta-photo" src="fotos-nuevas/eli-cta-exterior-540.png" width="720" height="871" alt="Elizabet García Duque escribiendo en una libreta, sentada sobre el pasto al aire libre" loading="eager" fetchpriority="low" decoding="async">
           </picture>
           </div>
           <div class="cta-content">
             <h2>¿Qué vas a hacer diferente con todo lo que ya sabes?</h2>
-            <p>No tienes que hacerlo sola/o. Podemos empezar a trabajar en ello — escríbeme directo, te hago un par de preguntas para conocer tu situación, y desde ahí agendamos juntas tu primera sesión, a tu ritmo.</p>
+            <p>No tienes que atravesarlo en soledad. Podemos empezar a trabajar en ello: escríbeme directo, te hago un par de preguntas para conocer tu situación y desde ahí agendamos juntas tu primera sesión, a tu ritmo.</p>
             <a class="btn-wa" href="https://wa.me/573004145891?text=Hola%20Elizabet%2C%20vi%20tu%20video%20y%20quiero%20agendar%20mi%20sesi%C3%B3n" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path fill="#241f18" d="M12.02 2C6.5 2 2.02 6.48 2.02 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.4A9.95 9.95 0 0 0 12.02 22C17.53 22 22 17.52 22 12S17.53 2 12.02 2Zm5.4 14.1c-.23.65-1.15 1.2-1.9 1.36-.5.1-1.16.19-3.38-.72-2.84-1.18-4.66-4.06-4.8-4.25-.14-.19-1.15-1.53-1.15-2.92 0-1.39.72-2.07.98-2.35.23-.25.5-.32.67-.32h.48c.16 0 .37-.06.58.44.23.55.78 1.94.85 2.08.07.14.11.3.02.48-.09.19-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.36-.23.6-.14.25.09 1.58.75 1.85.88.27.14.45.2.51.32.07.12.07.68-.16 1.33Z"/></svg>
               Agenda tu sesión por WhatsApp
@@ -1178,7 +1204,7 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
             </div>
             <p class="rescate-pago en-oscuro">¿Tu tarjeta no pasó o no te deja pagar desde Instagram? Ábrelo en tu navegador o <a href="https://wa.me/573004145891?text=Hola%20Elizabet%2C%20intent%C3%A9%20pagar%20mi%20sesi%C3%B3n%20y%20la%20tarjeta%20no%20pas%C3%B3.%20%C2%BFMe%20env%C3%ADas%20otra%20forma%20de%20pago%3F" target="_blank" rel="noopener">escríbeme por WhatsApp</a> y te envío otra forma de pago.</p>
             <p style="margin: 14px 0 0; font-size: 12px; color: #b7c0bd; opacity: 0.85; text-align: center;">Precios en dólares (USD). Si tu tarjeta es de otro país o está en otra moneda, tu banco puede aplicar un cargo por conversión.</p>
-                    <p style="margin: 22px 0 0; font-size: 12px; color: #b7c0bd; opacity: 0.85;">Volver a ti no significa volver a quien eras. Significa comenzar a encontrarte con quién eres y elegir desde ahí.</p>
+                    <p style="margin: 22px 0 0; font-size: 12px; color: #b7c0bd; opacity: 0.85;">Este proceso no se trata de volver a quien eras. Se trata de encontrarte con quien eres hoy y elegir desde ahí.</p>
           </div>
         </div>
       </div>
@@ -1187,7 +1213,7 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
 
   <footer class="note">
     <div class="wrap footer-inner">
-      <span>Elizabet García Duque · Psicóloga Clínica</span>
+      <span>Elizabet García Duque · Psicóloga, Magíster en Psicología Clínica · T.P. 150109 · Desde Medellín, atención solo en línea · WhatsApp +57 300 414 5891</span>
       <a href="privacidad.html" class="footer-link">Política de Privacidad</a>
       <a href="condiciones.html" class="footer-link" target="_blank" rel="noopener">Condiciones del Servicio</a>
     </div>
