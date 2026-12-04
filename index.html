@@ -50,18 +50,196 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Elizabet García Duque",
-  "alternateName": "Psicóloga Clínica",
-  "jobTitle": ["Psicóloga Clínica", "Terapeuta"],
-  "description": "Psicóloga, Magíster en Psicología Clínica, Certificada en Crianza Respetuosa, Diplomada en Neurolingüística y Coaching, Arteterapia. Acompaña procesos de ansiedad, depresión, duelo, crisis personales y cambios de vida, por terapia online en español.",
-  "image": "https://psicologaelizabetgarciad.com/eli-og.jpg",
-  "url": "https://psicologaelizabetgarciad.com/",
-  "knowsAbout": ["Ansiedad", "Depresión", "Duelo", "Crisis personales", "Crianza respetuosa", "Arteterapia"],
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Centro de Bienestar María Elena Badillo"
-  }
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://psicologaelizabetgarciad.com/#elizabet",
+      "name": "Elizabet García Duque",
+      "jobTitle": "Psicóloga clínica",
+      "description": "Psicóloga y magíster en Psicología Clínica con 14 años de experiencia (tarjeta profesional T.P. 150109). Desde Medellín ofrece terapia online en español, por videollamada, a personas de Estados Unidos, Colombia y otros países: terapia individual para personas adultas, terapia de pareja y terapia para niños. No atiende presencial.",
+      "url": "https://psicologaelizabetgarciad.com/",
+      "image": "https://psicologaelizabetgarciad.com/eli-og.jpg",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Tarjeta profesional de psicóloga T.P. 150109",
+        "credentialCategory": "Tarjeta profesional",
+        "identifier": "150109",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Colegio Colombiano de Psicólogos",
+          "alternateName": "Colpsic"
+        }
+      },
+      "knowsAbout": [
+        "Ansiedad",
+        "Depresión",
+        "Dependencia emocional",
+        "Autoexigencia",
+        "Duelo",
+        "Apego",
+        "Autoestima",
+        "Límites",
+        "Terapia de pareja",
+        "Terapia infantil",
+        "Crianza respetuosa"
+      ],
+      "knowsLanguage": "es",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Medellín",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Medellín",
+          "addressCountry": "CO"
+        }
+      },
+      "sameAs": [
+        "https://www.instagram.com/psico_elizabet/",
+        "https://www.doctoralia.co/perfil/elizabet-garcia-duque"
+      ]
+    },
+    {
+      "@type": "Psychologist",
+      "@id": "https://psicologaelizabetgarciad.com/#consulta",
+      "name": "Elizabet García Duque · Psicóloga clínica online",
+      "url": "https://psicologaelizabetgarciad.com/",
+      "image": "https://psicologaelizabetgarciad.com/eli-og.jpg",
+      "telephone": "+573004145891",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Medellín",
+        "addressCountry": "CO"
+      },
+      "areaServed": "Worldwide",
+      "availableLanguage": "es",
+      "priceRange": "USD 75–203",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Sesión individual de terapia psicológica online",
+          "price": "75",
+          "priceCurrency": "USD",
+          "url": "https://psicologaelizabetgarciad.com/#ofertas"
+        },
+        {
+          "@type": "Offer",
+          "name": "Paquete de 3 sesiones",
+          "price": "203",
+          "priceCurrency": "USD",
+          "url": "https://psicologaelizabetgarciad.com/#ofertas"
+        }
+      ],
+      "founder": {
+        "@id": "https://psicologaelizabetgarciad.com/#elizabet"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://psicologaelizabetgarciad.com/#sitio",
+      "url": "https://psicologaelizabetgarciad.com/",
+      "name": "Elizabet García Duque",
+      "inLanguage": "es",
+      "publisher": {
+        "@id": "https://psicologaelizabetgarciad.com/#elizabet"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://psicologaelizabetgarciad.com/#preguntas-frecuentes",
+      "url": "https://psicologaelizabetgarciad.com/",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Atiendes a personas que viven en Estados Unidos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Acompaño a personas que viven en Estados Unidos y quieren hacer terapia en español, sin traducir lo que sienten. Las sesiones son por videollamada; agendamos por WhatsApp y pagas en dólares con tarjeta. Si tienes dudas sobre tu caso, escríbeme antes de pagar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Atiendes de forma presencial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Vivo en Medellín, pero atiendo solo en línea, por videollamada. Así puedes tener tu sesión desde tu casa, en Medellín, en Estados Unidos o en cualquier otro país, sin desplazarte. Si necesitas atención presencial, esta modalidad no es para ti; si la terapia online te sirve, con gusto te acompaño."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta la terapia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La sesión individual cuesta USD 75 y el paquete de 3 sesiones, USD 203 (USD 67,67 por sesión; ahorras USD 22). Pagas en dólares con tarjeta; si es de otro país o moneda, tu banco puede cobrar un cargo por conversión. Las sesiones tienen vigencia de 3 meses. El valor de la terapia de pareja y la de niños te lo confirmo por WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo pago desde Estados Unidos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Con tarjeta de crédito, en dólares, a través de Bold, la plataforma de pagos que uso. Eliges la sesión o el paquete en esta página, dejas tu nombre y tu WhatsApp, y se abre el pago. Si tu banco rechaza la tarjeta o no te deja pagar desde Instagram, ábrelo en el navegador o escríbeme por WhatsApp y te envío otra forma de pago."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La terapia online funciona igual que la presencial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para muchas personas, sí. Uno de los factores que más pesan en terapia es la relación de confianza con tu psicóloga, y esa relación también se construye por videollamada. Además, no tienes que desplazarte y hablas en español desde cualquier país. Ayuda conectarte desde un lugar privado, tranquilo y con buena señal. Si tu situación necesitara otro tipo de atención, lo conversaríamos con claridad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es la psicología clínica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es el área de la psicología que se dedica a comprender y acompañar el malestar emocional y los patrones que afectan tu vida y tus relaciones, como la ansiedad, el duelo o la dependencia emocional. Soy psicóloga, con maestría en Psicología Clínica y 14 años de experiencia. En Colombia, ejercer la psicología requiere tarjeta profesional: la mía es la T.P. 150109."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántas sesiones necesito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de ti, de lo que quieras trabajar y de tu historia; no hay un número fijo y no puedo prometerte un resultado en cierto número de sesiones. En la primera sesión nombramos lo que te trae y conversamos cómo seguir. Si quieres darle continuidad desde el inicio, el paquete de 3 sesiones sale a USD 67,67 cada una. Tú decides a tu ritmo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué temas trabajas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ofrezco terapia individual para personas adultas, terapia de pareja y terapia para niños. Trabajo temas como ansiedad, depresión, dependencia emocional, autoexigencia, duelo, apego, autoestima, culpa, dificultad para poner límites, miedo al abandono o al rechazo, crisis personales, cambios de etapa y patrones que vienen de lo que aprendiste en la infancia. Si no sabes si tu tema encaja, escríbeme y lo conversamos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Haces terapia de pareja online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. La terapia de pareja también es por videollamada y en español, útil si viven en Estados Unidos o en otro país. Es un espacio para mirar cómo se comunican, qué se repite entre ustedes, qué necesita cada uno y cómo ponerse de acuerdo. Escríbeme por WhatsApp para contarme su situación, conocer el valor de la sesión de pareja y agendar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Atiendes a niños por terapia online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, también acompaño a niños por videollamada, en español. En la terapia infantil, mamá, papá o quien cuide al niño o la niña tiene un papel importante: suele participar en parte del proceso y ayuda con la conexión. Cómo se organizan las sesiones depende de la edad y de lo que esté pasando. Escríbeme por WhatsApp, cuéntame la situación y conversamos cómo empezar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué hago si estoy en una crisis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La terapia online no es un servicio de urgencias. Si estás en peligro o piensas en hacerte daño, busca ayuda ya. En Estados Unidos, llama al 988 y marca 2 para español, o escribe AYUDA al 988. En Colombia, llama a la línea 106 o al 123. En otro país, llama al número de emergencias local. Cuando estés a salvo, escríbeme."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
