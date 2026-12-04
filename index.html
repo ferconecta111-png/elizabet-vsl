@@ -699,6 +699,55 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
   .modalidades .mod-nota { flex-basis: 100%; font-weight: 500; font-size: 13.5px; color: var(--text-faint); }
   @media (max-width: 640px) { .modalidades { font-size: 13.5px; } .modalidades .sep { display: none; } .modalidades .mod { flex-basis: 100%; } }
 
+  /* SEO 4-dic-2026: «Cómo funciona» y preguntas frecuentes */
+  .seccion-bajada { font-size: 16px; color: var(--text-faint); max-width: 62ch; margin: -8px 0 26px; }
+  .pasos-online { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  @media (max-width: 1100px) { .pasos-online { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .pasos-online { grid-template-columns: 1fr; gap: 10px; } }
+  .paso-online {
+    background: var(--surface); border-radius: 16px; padding: 22px 20px; border: 1px solid var(--border);
+    box-shadow: 0 2px 4px rgba(63,100,112,0.06), 0 14px 26px rgba(63,100,112,0.12);
+  }
+  .paso-ico {
+    display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; flex: none;
+    border-radius: 50%; background: var(--gold-tint); color: var(--gold-deep);
+  }
+  .paso-ico svg { width: 21px; height: 21px; }
+  .paso-online h3 { font-size: 17px; color: var(--navy-deep); margin: 14px 0 6px; }
+  .paso-online p { font-size: 14px; line-height: 1.55; color: var(--text-faint); margin: 0; }
+  @media (max-width: 640px) {
+    .paso-online { display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; padding: 16px; }
+    .paso-online .paso-ico { grid-row: span 2; }
+    .paso-online h3 { margin: 0 0 4px; align-self: center; font-size: 16px; }
+  }
+  .nota-pasos { font-size: 13.5px; color: var(--text-faint); margin: 18px 0 0; }
+  .nota-pasos a { color: var(--gold-deep); font-weight: 700; }
+  .bloque-eeuu {
+    display: flex; gap: 16px; align-items: flex-start; margin-top: 26px; padding: 22px 24px; border-radius: 16px;
+    background: var(--navy-tint); border: 1px solid rgba(92,138,155,0.2); max-width: 820px;
+  }
+  .bloque-eeuu h3 { font-size: 18px; color: var(--navy-deep); margin: 6px 0 6px; }
+  .bloque-eeuu p { font-size: 15px; margin: 0; color: var(--text); }
+  @media (max-width: 640px) { .bloque-eeuu { padding: 18px 16px; gap: 12px; } }
+  .faq { display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+  .faq-item {
+    background: var(--cream); border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 4px rgba(63,100,112,0.08), 0 12px 22px rgba(63,100,112,0.12);
+  }
+  .faq-q { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; padding: 16px 20px; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-q svg { width: 20px; height: 20px; flex: none; color: var(--gold-deep); }
+  .faq-q h3 { flex: 1; font-size: 16.5px; color: var(--navy-deep); margin: 0; }
+  .faq-q::after { content: "▾"; font-size: 12px; color: var(--gold-deep); flex: none; transition: transform 0.2s ease; }
+  .faq-item[open] .faq-q::after { transform: rotate(180deg); }
+  .faq-q:hover h3 { color: var(--gold-deep); }
+  .faq-a p { margin: 0; padding: 0 20px 18px 52px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  @media (max-width: 640px) {
+    .faq-q { padding: 14px 16px; gap: 10px; }
+    .faq-q h3 { font-size: 15px; }
+    .faq-a p { padding: 0 16px 16px 16px; font-size: 14.5px; }
+  }
+
   footer.note {
     padding: 26px 0 52px; background: var(--bg);
     font-size: 12.5px; color: var(--text-faint); text-align: center;
@@ -1165,7 +1214,99 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
     </div>
   </section>
 
+  <section class="band cream" id="como-funciona">
+    <div class="wrap">
+      <h2 class="tit">Cómo funciona la terapia psicológica online</h2>
+      <p class="seccion-bajada">Todo es en español y por videollamada. Así puedes tener tu sesión desde Medellín, desde Estados Unidos o desde cualquier país.</p>
+      <ol class="pasos-online">
+        <li class="paso-online">
+          <span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+          <h3>Me escribes por WhatsApp</h3>
+          <p>Al +57 300 414 5891. Te hago un par de preguntas para conocer tu situación y acordamos la fecha de tu sesión.</p>
+        </li>
+        <li class="paso-online">
+          <span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
+          <h3>Pagas en dólares</h3>
+          <p>Con tarjeta, en USD, desde esta página. Sesión individual USD 75 o paquete de 3 sesiones USD 203. Si tu banco rechaza la tarjeta, escríbeme y te envío otra forma de pago.</p>
+        </li>
+        <li class="paso-online">
+          <span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
+          <h3>Nos vemos por videollamada</h3>
+          <p>Desde un lugar tranquilo y privado, con buena conexión. Siempre en español. En terapia de pareja se conectan los dos; en terapia para niños, la familia también es parte del proceso.</p>
+        </li>
+        <li class="paso-online">
+          <span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Lo que compartes es confidencial</h3>
+          <p>Está protegido por el secreto profesional de la psicología. Solo se levanta en los casos que la ley exige, como un riesgo grave para tu vida o la de otra persona.</p>
+        </li>
+        <li class="paso-online">
+          <span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
+          <h3>Acuerdos claros</h3>
+          <p>Puedes cancelar o reprogramar con 24 horas de anticipación. Las sesiones tienen vigencia de 3 meses desde la compra.</p>
+        </li>
+      </ol>
+      <p class="nota-pasos">La terapia online no es un servicio de urgencias. Si estás en crisis, mira <a href="#pregunta-crisis">la última pregunta frecuente</a>.</p>
+      <div class="bloque-eeuu">
+        <span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div>
+          <h3>Si vives en Estados Unidos</h3>
+          <p>Si vives en Estados Unidos y quieres hacer terapia en español, aquí puedes hablar en tu idioma con una psicóloga que habla tu idioma, sin traducir lo que sientes. Las sesiones son por videollamada y pagas en dólares con tarjeta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <section class="band tint-navy" id="preguntas-frecuentes">
+    <div class="wrap">
+      <h2 class="tit">Preguntas frecuentes sobre la terapia online</h2>
+      <div class="faq">
+        <details class="faq-item">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿Atiendes a personas que viven en Estados Unidos?</h3></summary>
+          <div class="faq-a"><p>Sí. Acompaño a personas que viven en Estados Unidos y quieren hacer terapia en español, sin traducir lo que sienten. Las sesiones son por videollamada; agendamos por WhatsApp y pagas en dólares con tarjeta. Si tienes dudas sobre tu caso, escríbeme antes de pagar.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿Atiendes de forma presencial?</h3></summary>
+          <div class="faq-a"><p>No. Vivo en Medellín, pero atiendo solo en línea, por videollamada. Así puedes tener tu sesión desde tu casa, en Medellín, en Estados Unidos o en cualquier otro país, sin desplazarte. Si necesitas atención presencial, esta modalidad no es para ti; si la terapia online te sirve, con gusto te acompaño.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿Cuánto cuesta la terapia?</h3></summary>
+          <div class="faq-a"><p>La sesión individual cuesta USD 75 y el paquete de 3 sesiones, USD 203 (USD 67,67 por sesión; ahorras USD 22). Pagas en dólares con tarjeta; si es de otro país o moneda, tu banco puede cobrar un cargo por conversión. Las sesiones tienen vigencia de 3 meses. El valor de la terapia de pareja y la de niños te lo confirmo por WhatsApp.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿Cómo pago desde Estados Unidos?</h3></summary>
+          <div class="faq-a"><p>Con tarjeta de crédito, en dólares, a través de Bold, la plataforma de pagos que uso. Eliges la sesión o el paquete en esta página, dejas tu nombre y tu WhatsApp, y se abre el pago. Si tu banco rechaza la tarjeta o no te deja pagar desde Instagram, ábrelo en el navegador o escríbeme por WhatsApp y te envío otra forma de pago.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿La terapia online funciona igual que la presencial?</h3></summary>
+          <div class="faq-a"><p>Para muchas personas, sí. Uno de los factores que más pesan en terapia es la relación de confianza con tu psicóloga, y esa relación también se construye por videollamada. Además, no tienes que desplazarte y hablas en español desde cualquier país. Ayuda conectarte desde un lugar privado, tranquilo y con buena señal. Si tu situación necesitara otro tipo de atención, lo conversaríamos con claridad.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿Qué es la psicología clínica?</h3></summary>
+          <div class="faq-a"><p>Es el área de la psicología que se dedica a comprender y acompañar el malestar emocional y los patrones que afectan tu vida y tus relaciones, como la ansiedad, el duelo o la dependencia emocional. Soy psicóloga, con maestría en Psicología Clínica y 14 años de experiencia. En Colombia, ejercer la psicología requiere tarjeta profesional: la mía es la T.P. 150109.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿Cuántas sesiones necesito?</h3></summary>
+          <div class="faq-a"><p>Depende de ti, de lo que quieras trabajar y de tu historia; no hay un número fijo y no puedo prometerte un resultado en cierto número de sesiones. En la primera sesión nombramos lo que te trae y conversamos cómo seguir. Si quieres darle continuidad desde el inicio, el paquete de 3 sesiones sale a USD 67,67 cada una. Tú decides a tu ritmo.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿Qué temas trabajas?</h3></summary>
+          <div class="faq-a"><p>Ofrezco terapia individual para personas adultas, terapia de pareja y terapia para niños. Trabajo temas como ansiedad, depresión, dependencia emocional, autoexigencia, duelo, apego, autoestima, culpa, dificultad para poner límites, miedo al abandono o al rechazo, crisis personales, cambios de etapa y patrones que vienen de lo que aprendiste en la infancia. Si no sabes si tu tema encaja, escríbeme y lo conversamos.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿Haces terapia de pareja online?</h3></summary>
+          <div class="faq-a"><p>Sí. La terapia de pareja también es por videollamada y en español, útil si viven en Estados Unidos o en otro país. Es un espacio para mirar cómo se comunican, qué se repite entre ustedes, qué necesita cada uno y cómo ponerse de acuerdo. Escríbeme por WhatsApp para contarme su situación, conocer el valor de la sesión de pareja y agendar.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿Atiendes a niños por terapia online?</h3></summary>
+          <div class="faq-a"><p>Sí, también acompaño a niños por videollamada, en español. En la terapia infantil, mamá, papá o quien cuide al niño o la niña tiene un papel importante: suele participar en parte del proceso y ayuda con la conexión. Cómo se organizan las sesiones depende de la edad y de lo que esté pasando. Escríbeme por WhatsApp, cuéntame la situación y conversamos cómo empezar.</p></div>
+        </details>
+        <details class="faq-item" id="pregunta-crisis">
+          <summary class="faq-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><h3>¿Qué hago si estoy en una crisis?</h3></summary>
+          <div class="faq-a"><p>La terapia online no es un servicio de urgencias. Si estás en peligro o piensas en hacerte daño, busca ayuda ya. En Estados Unidos, llama al 988 y marca 2 para español, o escribe AYUDA al 988. En Colombia, llama a la línea 106 o al 123. En otro país, llama al número de emergencias local. Cuando estés a salvo, escríbeme.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <div class="pkg-single pkg-single-dark">
     <p style="color: var(--gold-tint); font-size: 14px; margin: 0 0 16px;">¿Cómo puedo acompañarte? Terapia individual, si quieres trabajar a fondo tu historia, tus patrones, tus emociones y tus vínculos. También terapia de pareja y para niños: escríbeme por WhatsApp para agendarlas.</p>
@@ -1385,6 +1526,13 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
       ajustarMetodologia();
       window.addEventListener('resize', ajustarMetodologia);
     })();
+    // «Mira la última pregunta frecuente»: abre esa respuesta al llegar a ella.
+    document.querySelectorAll('a[href="#pregunta-crisis"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var d = document.getElementById('pregunta-crisis');
+        if (d) d.open = true;
+      });
+    });
   </script>
 
   <script>
