@@ -1117,16 +1117,14 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
     </div>
     <div class="marquee">
       <div class="marquee-track video-track">
-        <div class="video-mini" data-yt="8-KlJAqw0OQ" style="background-image:url('yt-cover-1.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir video"></button></div>
-        <div class="video-mini" data-yt="2359SH-SNv0" style="background-image:url('yt-cover-2.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir video"></button></div>
-        <div class="video-mini" data-yt="wz9Zu6fRtME" style="background-image:url('yt-cover-3.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir video"></button></div>
-        <div class="video-mini" data-yt="GchsX5OqSOc" style="background-image:url('yt-cover-4.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir video"></button></div>
-        <div class="video-mini" data-yt="LLsAs2fw3Mk" style="background-image:url('yt-cover-5.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir video"></button></div>
-        <div class="video-mini" aria-hidden="true" data-yt="8-KlJAqw0OQ" style="background-image:url('yt-cover-1.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir video"></button></div>
-        <div class="video-mini" aria-hidden="true" data-yt="2359SH-SNv0" style="background-image:url('yt-cover-2.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir video"></button></div>
-        <div class="video-mini" aria-hidden="true" data-yt="wz9Zu6fRtME" style="background-image:url('yt-cover-3.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir video"></button></div>
-        <div class="video-mini" aria-hidden="true" data-yt="GchsX5OqSOc" style="background-image:url('yt-cover-4.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir video"></button></div>
-        <div class="video-mini" aria-hidden="true" data-yt="LLsAs2fw3Mk" style="background-image:url('yt-cover-5.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir video"></button></div>
+        <div class="video-mini" data-yt="8-KlJAqw0OQ" style="background-image:url('yt-cover-1.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir: Adicción a las compras, con la psicóloga Elizabet García"></button></div>
+        <div class="video-mini" data-yt="2359SH-SNv0" style="background-image:url('yt-cover-2.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir: Cómo sobrellevar el duelo, con la psicóloga Elizabet García"></button></div>
+        <div class="video-mini" data-yt="wz9Zu6fRtME" style="background-image:url('yt-cover-3.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir: Cómo manejar el estrés y los cambios por enfermedad, con Elizabet García"></button></div>
+        <div class="video-mini" data-yt="LLsAs2fw3Mk" style="background-image:url('yt-cover-5.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir: Cómo manejar la frustración de «no hacer nada», con Elizabet García"></button></div>
+        <div class="video-mini" aria-hidden="true" data-yt="8-KlJAqw0OQ" style="background-image:url('yt-cover-1.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir: Adicción a las compras, con la psicóloga Elizabet García"></button></div>
+        <div class="video-mini" aria-hidden="true" data-yt="2359SH-SNv0" style="background-image:url('yt-cover-2.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir: Cómo sobrellevar el duelo, con la psicóloga Elizabet García"></button></div>
+        <div class="video-mini" aria-hidden="true" data-yt="wz9Zu6fRtME" style="background-image:url('yt-cover-3.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir: Cómo manejar el estrés y los cambios por enfermedad, con Elizabet García"></button></div>
+        <div class="video-mini" aria-hidden="true" data-yt="LLsAs2fw3Mk" style="background-image:url('yt-cover-5.jpg')" onclick="reproducirYT(this)"><button class="yt-play" aria-label="Reproducir: Cómo manejar la frustración de «no hacer nada», con Elizabet García"></button></div>
       </div>
     </div>
     <p class="desliza-hint" aria-hidden="true">Desliza para ver los videos →</p>
@@ -1224,7 +1222,10 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
       var id = box.getAttribute('data-yt');
       box.style.backgroundImage = 'none';
       box.removeAttribute('onclick');
-      box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1" title="Video de Elizabet" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      var boton = box.querySelector('.yt-play');
+      var titulo = boton ? boton.getAttribute('aria-label').replace(/^Reproducir: /, '') : 'Video de Elizabet García Duque';
+      titulo = titulo.replace(/"/g, '&quot;');
+      box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1" title="' + titulo + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
     }
   </script>
 
