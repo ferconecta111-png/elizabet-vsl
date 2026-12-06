@@ -168,13 +168,13 @@ input[type=text],input[type=email]{width:100%;font:16px Manrope,sans-serif;paddi
 {
 /* ===== CONFIGURACIÓN =====
    endpoint: guarda el contacto en el panel de terapeutas (leads_magnet, producto eli_test_protector).
-   grupo: grupo de WhatsApp de Eli donde está fijada la guía «Lo que mi historia aún intenta decirme».
+   grupo: grupo de WhatsApp de Eli donde se comparte la guía «Cómo aprendiste a sentirte querida» (guía 1 de 5).
    Texto revisado por copy-ofertas (6-dic-2026). Regla de marca: nunca usar la palabra que empieza con «her…»; aquí se habla de «protector». */
 const CONFIG = {
   endpoint: "https://panel-terapeutas.vercel.app/api/public/lead-magnet",
   producto: "eli_test_protector",
   grupo: "https://chat.whatsapp.com/EIkZcprzeOgG3Uv9jYWVax",
-  guia: "Lo que mi historia aún intenta decirme",
+  guia: "Cómo aprendiste a sentirte querida",
   taller: "https://taller.psicologaelizabetgarciad.com/taller/volver-a-ti?utm_source=test&utm_medium=resultado&utm_campaign=test-protector"
 };
 
@@ -317,7 +317,7 @@ function renderRes(name, sc){
     "<div class='regalo'>" +
       "<div class='ico' aria-hidden='true'><svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='#B8964F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='8' width='18' height='4' rx='1'/><path d='M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/><path d='M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5'/></svg></div>" +
       "<div><h3>Un regalo para ti</h3>" +
-      "<p>Únete al grupo de WhatsApp de Eli y recibe gratis la guía <strong>«" + esc(CONFIG.guia) + "»</strong>, para seguir cuidando lo que hoy descubriste. La encuentras en el mensaje fijado del grupo.</p>" +
+      "<p>Únete al grupo de WhatsApp de Eli y recibe gratis la guía <strong>«" + esc(CONFIG.guia) + "»</strong>, un ejercicio para mirar con ternura tus primeros aprendizajes sobre el amor.</p>" +
       "<a class='wa' id='btn-grupo' href='" + CONFIG.grupo + "' target='_blank' rel='noopener'>" +
         "<svg width='20' height='20' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.33 4.99L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.24h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm4.52 12.02c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.13-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.85.83-.85 2.02 0 1.2.87 2.35 1 2.51.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.08.15-1.18-.07-.11-.23-.17-.48-.29Z'/></svg>" +
         "Unirme al grupo</a>" +
