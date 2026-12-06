@@ -178,6 +178,9 @@ const CONFIG = {
   taller: "https://taller.psicologaelizabetgarciad.com/taller/volver-a-ti?utm_source=test&utm_medium=resultado&utm_campaign=test-protector"
 };
 
+// Nombre del resultado que se guarda en el panel (lista «Test protector · …»).
+const SLUG = {R:"huidizo", A:"dependiente", H:"complaciente", T:"controlador", I:"rigido"};
+
 const W = {
   R:{n:"Rechazo", prot:"El Huidizo", sub:"Aprendió a cuidarte del rechazo.", cuida:"del rechazo",
      mirror:"Aprendiste que era más seguro no ocupar demasiado espacio.",
@@ -289,7 +292,7 @@ $("form").addEventListener("submit", async e => {
   try {
     await Promise.race([
       fetch(CONFIG.endpoint, {method:"POST", headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({producto:CONFIG.producto, nombre:name, email:email})}),
+        body:JSON.stringify({producto:CONFIG.producto, nombre:name, email:email, resultado:SLUG[sc[0][0]]})}),
       new Promise(r => setTimeout(r, 4000))
     ]);
   } catch (err) { console.warn("No se pudo guardar el contacto", err); }
