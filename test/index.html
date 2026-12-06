@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué protector te acompaña? · Elizabet García Duque</title>
+<meta name="description" content="Un test breve de autoconocimiento: 15 preguntas, 3 minutos y tu resultado al instante. De la psicóloga Elizabet García Duque.">
+<link rel="canonical" href="https://psicologaelizabetgarciad.com/test/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Qué protector está guiando tus reacciones?">
+<meta property="og:description" content="15 preguntas, 3 minutos y tu resultado al instante.">
+<meta property="og:image" content="https://psicologaelizabetgarciad.com/eli-og.jpg">
+<meta property="og:url" content="https://psicologaelizabetgarciad.com/test/">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<!-- Píxel de Meta de Eli: PageView al entrar y Lead al dejar los datos. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','3452029298301201');fbq('track','PageView');
+</script>
+<style>
+/* Marca de Eli: petróleo, vino en botones, dorado en destellos, arena y rosa suave; Fraunces + Manrope. */
+:root{
+  --bg:#FBFAF6;--card:#FFFFFF;--arena:#F4EEE4;--ink:#22282B;--mute:#5A666B;
+  --petroleo:#3F6470;--petroleo2:#5C8A9B;--soft:#DCE8EB;
+  --vino:#7C3341;--vino2:#933F4F;--oro:#B8964F;--oro2:#E2C78C;--rosa:#F3E1DE;--line:#E7DFD2;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.top-band{background:linear-gradient(160deg,var(--petroleo) 0%,var(--petroleo2) 100%);color:#fff;text-align:center;padding:12px 16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.top-band span{color:var(--oro2)}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(22px,5vw,48px) max(5vw,18px) 48px}
+.btn{font:800 16px Manrope,sans-serif;border:0;border-radius:999px;padding:15px 30px;min-height:50px;cursor:pointer;background:var(--vino);color:#fff;box-shadow:0 12px 26px -10px rgba(124,51,65,.55);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:var(--vino2)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,.link:focus-visible,a:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.link{background:none;border:0;color:var(--mute);font:600 15px Manrope,sans-serif;cursor:pointer;padding:10px 4px;min-height:44px}
+.screen{display:none}.screen.on{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Portada */
+.hero{text-align:center}
+.logo{width:150px;height:auto;display:block;margin:0 auto 10px}
+.firma{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600;color:var(--petroleo);margin:0}
+.titulo-prof{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);font-weight:800;margin:4px 0 0}
+.sep{color:var(--oro);margin:18px 0 8px;letter-spacing:.6em}
+.hero h1{font-size:clamp(32px,7vw,46px);margin:6px 0 16px;color:var(--ink)}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--vino)}
+.hero p{color:var(--mute);margin:0 auto 12px;max-width:52ch}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:20px 0 24px}
+.meta span{font-size:13.5px;font-weight:700;color:var(--petroleo);background:var(--soft);border-radius:999px;padding:6px 14px}
+.regalo-linea{font-size:14px;color:var(--vino);font-weight:700;margin-top:16px}
+.note{font-size:13px;color:var(--mute);border-left:2px solid var(--oro);padding:4px 0 4px 12px;margin:30px auto 0;max-width:52ch;text-align:left}
+
+/* Preguntas */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.bar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:34px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--petroleo2),var(--oro));border-radius:9px;transition:width .35s ease}
+#q h2{font-size:clamp(25px,5.4vw,32px);margin-bottom:24px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;font:500 16px/1.45 Manrope,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;min-height:56px;cursor:pointer;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.opt:not(.sel):hover{border-color:var(--petroleo2)}}
+.opt:focus{outline:none}
+.opt b{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--petroleo2);margin-top:1px}
+.opt.sel{border-color:var(--petroleo);background:var(--soft)}.opt.sel b{background:var(--petroleo);box-shadow:inset 0 0 0 4px var(--soft)}
+
+/* Formulario */
+.gate{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,40px);box-shadow:0 20px 50px -30px rgba(63,100,112,.45)}
+.gate h2{font-size:clamp(28px,6vw,36px);margin:12px 0 10px}
+.gate p{color:var(--mute);margin:0 0 22px}
+.seal{width:64px;height:64px;border-radius:50%;background:var(--rosa);display:grid;place-items:center}
+label.f{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input[type=text],input[type=email]{width:100%;font:16px Manrope,sans-serif;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:16px;min-height:50px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mute);margin:4px 0 22px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--petroleo)}
+.err{color:var(--vino);font-size:14px;min-height:20px;margin:-6px 0 10px}
+.gate .btn{width:100%}
+.priv{font-size:12.5px;color:var(--mute);margin-top:14px;text-align:center}
+
+/* Resultado */
+.res .kick{color:var(--vino);font-weight:800;font-size:14px}
+.res h2{font-size:clamp(38px,8.5vw,54px);margin:6px 0 6px;color:var(--petroleo)}
+.res .sub{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:19px;color:var(--vino);margin:0 0 6px}
+.res .apr{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--oro);margin:0 0 18px}
+.mirror{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,4.2vw,24px);line-height:1.35;margin:0 0 26px}
+.cards{display:grid;gap:12px;margin-bottom:22px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.c small{display:block;font-size:13px;font-weight:800;color:var(--petroleo2);margin-bottom:4px}
+.c p{margin:0;color:var(--ink)}
+.second{background:var(--rosa);border-radius:18px;padding:18px 20px;margin-bottom:26px}
+.second p{margin:0}
+.regalo{display:flex;gap:16px;align-items:flex-start;background:var(--arena);border:1.5px solid var(--oro2);border-radius:22px;padding:22px 20px;margin-bottom:30px}
+.regalo .ico{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(184,150,79,.18)}
+.regalo h3{font-size:24px;margin:0 0 6px;color:var(--ink)}
+.regalo p{margin:0 0 14px;color:var(--mute)}
+.regalo p strong{color:var(--ink)}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 24px;border-radius:999px;background:linear-gradient(155deg,#2CC86A,#1DA851);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -10px rgba(29,168,81,.6)}
+.regalo small{display:block;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.lock h3{font-size:clamp(23px,5vw,28px);margin:0 0 12px}
+.lk{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line)}
+.lk span{flex:1}
+.lk em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--oro);white-space:nowrap}
+.cta{margin-top:30px;background:linear-gradient(160deg,var(--petroleo) 0%,#2F4E58 100%);color:#fff;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr}
+.cta img{width:100%;height:260px;object-fit:cover;object-position:50% 22%;display:block}
+.cta .in{padding:clamp(22px,5vw,34px)}
+.cta .ey{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro2);font-weight:800}
+.cta h3{font-size:clamp(26px,5.4vw,32px);margin:6px 0 10px}
+.cta p{margin:0 0 20px;opacity:.92}
+.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:14px 28px;border-radius:999px;background:var(--vino);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -10px rgba(0,0,0,.45)}
+@media (min-width:600px){.cta{grid-template-columns:200px 1fr}.cta img{height:100%}}
+.foot{font-size:13px;color:var(--mute);margin-top:28px}
+.pie{text-align:center;font-size:13px;color:var(--mute);padding:10px 16px 34px}
+.pie b{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;color:var(--petroleo);font-size:15px}
+</style>
+</head>
+<body>
+<div class="top-band">Psicología clínica <span>✦</span> Terapia online en español</div>
+<main class="wrap">
+
+<section id="s-intro" class="screen on hero">
+  <img class="logo" src="arbol-eli.webp" width="441" height="480" alt="Logo de Elizabet García Duque">
+  <p class="firma">Elizabet García Duque</p>
+  <p class="titulo-prof">Magíster en Psicología Clínica</p>
+  <div class="sep" aria-hidden="true">✦ ✦ ✦</div>
+  <h1>¿Qué <em>protector</em> está guiando tus reacciones?</h1>
+  <p>Hay maneras de reaccionar que aprendimos muy temprano para protegernos. Hoy siguen ahí: en cómo amamos, cómo discutimos y cómo nos tratamos.</p>
+  <p>Responde con lo primero que sientas, no con lo que «deberías» sentir.</p>
+  <div class="meta"><span>15 preguntas</span><span>3 minutos</span><span>Resultado inmediato</span></div>
+  <button class="btn" id="start">Comenzar el test</button>
+  <p class="regalo-linea">🎁 Al final te espera un regalo de Eli.</p>
+  <p class="note">Esto es una herramienta de autoconocimiento, no un diagnóstico psicológico. Si algo de lo que sientes te desborda, busca acompañamiento profesional.</p>
+</section>
+
+<section id="s-quiz" class="screen">
+  <div class="top"><button class="link" id="back">← Anterior</button><span id="count"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div id="q"></div>
+</section>
+
+<section id="s-gate" class="screen">
+  <div class="gate">
+    <div class="seal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7C3341" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c-4-3-8-6.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 4.5-4 8-8 11Z"/></svg></div>
+    <h2>Tu resultado está listo</h2>
+    <p>Déjanos tu nombre y tu correo para verlo. Y al final, un regalo de Eli te espera.</p>
+    <form id="form" novalidate>
+      <label class="f" for="nm">Tu nombre</label>
+      <input type="text" id="nm" autocomplete="given-name" placeholder="¿Cómo te llamas?">
+      <label class="f" for="em">Tu correo</label>
+      <input type="email" id="em" autocomplete="email" placeholder="tu@correo.com">
+      <label class="chk"><input type="checkbox" id="ok"> Acepto recibir correos de Elizabet García Duque. Puedo darme de baja cuando quiera.</label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit" id="send">Ver mi resultado</button>
+    </form>
+    <p class="priv">Tus datos se usan solo para escribirte. Nunca los compartimos.</p>
+  </div>
+</section>
+
+<section id="s-res" class="screen res" aria-live="polite"></section>
+</main>
+<footer class="pie"><b>De alma a alma</b><br>Elizabet García Duque · Magíster en Psicología Clínica</footer>
+
+<script>
+{
+/* ===== CONFIGURACIÓN =====
+   endpoint: guarda el contacto en el panel de terapeutas (leads_magnet, producto eli_test_protector).
+   grupo: grupo de WhatsApp de Eli donde está fijada la guía «Lo que mi historia aún intenta decirme».
+   Texto revisado por copy-ofertas (6-dic-2026). Regla de marca: nunca usar la palabra que empieza con «her…»; aquí se habla de «protector». */
+const CONFIG = {
+  endpoint: "https://panel-terapeutas.vercel.app/api/public/lead-magnet",
+  producto: "eli_test_protector",
+  grupo: "https://chat.whatsapp.com/EIkZcprzeOgG3Uv9jYWVax",
+  guia: "Lo que mi historia aún intenta decirme",
+  taller: "https://taller.psicologaelizabetgarciad.com/taller/volver-a-ti?utm_source=test&utm_medium=resultado&utm_campaign=test-protector"
+};
+
+const W = {
+  R:{n:"Rechazo", prot:"El Huidizo", sub:"Aprendió a cuidarte del rechazo.", cuida:"del rechazo",
+     mirror:"Aprendiste que era más seguro no ocupar demasiado espacio.",
+     protTxt:"Se adelanta y te aleja antes de que alguien pueda decirte que sobras.",
+     reac:"Te retiras justo cuando más deseas que te vean.",
+     sec:"Hay momentos en que prefieres desaparecer antes que arriesgarte a no ser bienvenida."},
+  A:{n:"Abandono", prot:"El Dependiente", sub:"Aprendió a cuidarte de que te dejen.", cuida:"de que te dejen",
+     mirror:"Aprendiste que el amor podía irse en cualquier momento.",
+     protTxt:"Busca sostén afuera para no tener que tocar el vacío por dentro.",
+     reac:"Te cuesta soltar, incluso cuando algo ya te está doliendo.",
+     sec:"A veces la ausencia de alguien pesa más de lo que te gustaría admitir."},
+  H:{n:"Vergüenza", prot:"El Complaciente", sub:"Aprendió a cuidarte de la vergüenza.", cuida:"de la vergüenza",
+     mirror:"Aprendiste que tus necesidades eran demasiado.",
+     protTxt:"Te pone al final de la fila para no sentirte una carga.",
+     reac:"Dices «no pasa nada» aunque por dentro sí pasa.",
+     sec:"A veces te descubres cuidando a todos menos a ti."},
+  T:{n:"Desconfianza", prot:"El Controlador", sub:"Aprendió a cuidarte de que te fallen.", cuida:"de que te fallen",
+     mirror:"Aprendiste que confiar podía costarte caro.",
+     protTxt:"Si todo está bajo control, nadie puede volver a fallarte.",
+     reac:"Te cuesta delegar y soltar el resultado.",
+     sec:"Hay una parte de ti que siempre está alerta, por si acaso."},
+  I:{n:"Injusticia", prot:"El Rígido", sub:"Aprendió a cuidarte de lo injusto.", cuida:"de lo injusto",
+     mirror:"Aprendiste que para ser valiosa había que hacerlo todo bien.",
+     protTxt:"Usa la exigencia como armadura para no sentir lo que duele.",
+     reac:"Te exiges tanto que olvidas sentir.",
+     sec:"A veces la exigencia contigo misma se vuelve más fuerte que la ternura."}
+};
+
+const Q = [
+ ["Llegas a una reunión donde casi no conoces a nadie. ¿Qué haces?",
+  {R:"Busco un rincón y espero que nadie me note mucho.",A:"Busco rápido a alguien que me acompañe toda la noche.",H:"Me ofrezco a ayudar en algo para sentirme útil.",T:"Observo quién manda y cómo se mueve todo antes de soltarme.",I:"Cuido cada detalle de lo que digo y de cómo me veo."}],
+ ["Alguien importante para ti tarda horas en responder tu mensaje.",
+  {R:"Pienso que seguro le molesto y me retiro.",A:"Me angustio y reviso el celular una y otra vez.",H:"Me avergüenzo de haber escrito.",T:"Sospecho que algo me está ocultando.",I:"Me digo que no me afecta, aunque por dentro sí."}],
+ ["Cometes un error frente a otras personas.",
+  {R:"Quisiera desaparecer en ese instante.",A:"Necesito que alguien me diga que todo está bien.",H:"Me burlo de mí antes de que lo haga alguien más.",T:"Tomo el control y lo corrijo de inmediato.",I:"Me lo reprocho durante días: debí hacerlo perfecto."}],
+ ["¿Cuál de estas frases te dolería más escuchar?",
+  {R:"«Aquí no te necesitamos.»",A:"«Me voy, ya no puedo estar contigo.»",H:"«Deberías darte vergüenza.»",T:"«Te mentí.»",I:"«No te lo mereces.»"}],
+ ["En una discusión con alguien cercano, tiendes a…",
+  {R:"Cerrarme e irme, física o emocionalmente.",A:"Insistir para que no se vaya, aunque me duela.",H:"Pedir perdón aunque no haya sido mi culpa.",T:"Necesitar tener la razón y que lo reconozca.",I:"Ponerme fría y lógica; lo que siento lo dejo para después."}],
+ ["Cuando alguien te elogia o te hace un regalo…",
+  {R:"Me cuesta creer que de verdad me vean.",A:"Me llena muchísimo; lo atesoro.",H:"Me incomoda; siento que debo devolverlo con creces.",T:"Me pregunto qué querrá a cambio.",I:"Pienso si de verdad me lo gané."}],
+ ["En tus relaciones, lo que más temes es…",
+  {R:"Sentir que sobro.",A:"Quedarme sola.",H:"Ser una carga o quedar en ridículo.",T:"Que me engañen o me fallen.",I:"Que me traten con frialdad o injusticia."}],
+ ["Tienes que tomar una decisión importante.",
+  {R:"La pienso a solas, sin molestar a nadie.",A:"Pregunto a varias personas; decidir sola me cuesta.",H:"Pienso primero en lo que necesitan los demás.",T:"Prefiero decidir yo; delegar me pone nerviosa.",I:"Analizo hasta encontrar la opción correcta."}],
+ ["Cuando estás agotada o enferma…",
+  {R:"Me aíslo y no se lo cuento a nadie.",A:"Necesito que me cuiden y me acompañen.",H:"Sigo atendiendo a todos aunque no pueda más.",T:"Me irrita que otros hagan las cosas a su manera.",I:"Me exijo seguir; descansar se siente como fallar."}],
+ ["¿Qué frase se parece más a ti?",
+  {R:"«Mejor no molesto.»",A:"«No me dejes.»",H:"«Primero los demás.»",T:"«Si quieres que salga bien, hazlo tú.»",I:"«Tiene que quedar perfecto.»"}],
+ ["Alguien te hace una crítica.",
+  {R:"Siento que confirma que no encajo.",A:"Temo que se aleje de mí.",H:"Me hundo en la vergüenza.",T:"Me defiendo y discuto.",I:"Me duele, no lo muestro y me exijo más."}],
+ ["Te cancelan un plan a última hora.",
+  {R:"Pienso que en el fondo no quería verme.",A:"Me siento sola y vacía el resto del día.",H:"Digo «tranquila, no pasa nada» aunque me duela.",T:"Me enoja: la gente no cumple su palabra.",I:"Me parece injusto; yo sí cumplo siempre."}],
+ ["En un grupo o en el trabajo, sueles ser quien…",
+  {R:"Hace su parte en silencio, sin destacar.",A:"Busca aprobación y compañía constante.",H:"Carga con más de lo que le toca.",T:"Organiza y dirige a los demás.",I:"Cuida cada detalle y no se permite errores."}],
+ ["Cuando piensas en tu infancia, lo primero que se asoma es…",
+  {R:"Un ambiente donde sentía que no había lugar para mí, como si estorbara.",A:"Un ambiente con ausencias: alguien que no estaba, que se iba o que estaba lejos aunque estuviera.",H:"Un ambiente de críticas o burlas, donde sentía vergüenza de mí.",T:"Un ambiente de promesas que no se cumplían, donde no sabía en quién confiar.",I:"Un ambiente muy exigente, donde había poco espacio para la ternura."}],
+ ["Lo que más anhelas en el fondo es…",
+  {R:"Sentir que tengo un lugar.",A:"Sentir que alguien se queda.",H:"Sentirme libre, sin culpa.",T:"Poder confiar de verdad.",I:"Permitirme sentir sin tener que ser perfecta."}]
+];
+
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const orders = Q.map(() => shuffle(["R","A","H","T","I"]));
+const ans = new Array(Q.length).fill(null);
+let cur = 0;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const px = (...a) => { try { if (window.fbq) fbq(...a); } catch (e) {} };
+
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo({top:0}); }
+
+function renderQ(){
+  const [text, opts] = Q[cur];
+  $("count").textContent = (cur + 1) + " de " + Q.length;
+  $("prog").style.width = (cur / Q.length * 100) + "%";
+  $("back").style.visibility = cur ? "visible" : "hidden";
+  $("q").innerHTML = "<h2>" + esc(text) + "</h2><div class='opts' role='radiogroup'>" +
+    orders[cur].map(k => "<button class='opt" + (ans[cur] === k ? " sel" : "") + "' role='radio' aria-checked='" + (ans[cur] === k) + "' data-k='" + k + "'><b></b><span>" + esc(opts[k]) + "</span></button>").join("") + "</div>";
+}
+
+$("q").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  ans[cur] = b.dataset.k;
+  document.querySelectorAll(".opt").forEach(o => { const on = o === b; o.classList.toggle("sel", on); o.setAttribute("aria-checked", on); });
+  setTimeout(() => {
+    if (document.activeElement) document.activeElement.blur();
+    if (cur < Q.length - 1) { cur++; renderQ(); }
+    else { $("prog").style.width = "100%"; show("s-gate"); $("nm").focus(); }
+  }, 260);
+});
+$("back").addEventListener("click", () => { if (cur > 0) { cur--; renderQ(); } });
+$("start").addEventListener("click", () => { show("s-quiz"); renderQ(); px("trackCustom", "TestIniciado"); });
+
+function scores(){
+  const s = {R:0,A:0,H:0,T:0,I:0};
+  ans.forEach((k, i) => { if (k) s[k] += (i === 3 || i === 6 || i === 14) ? 1.5 : 1; });
+  return Object.entries(s).sort((a, b) => b[1] - a[1]);
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("nm").value.trim(), email = $("em").value.trim();
+  if (!name) { $("err").textContent = "Escribe tu nombre, por favor."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("err").textContent = "Revisa tu correo, parece incompleto."; return; }
+  if (!$("ok").checked) { $("err").textContent = "Necesitamos tu permiso para escribirte."; return; }
+  $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Preparando tu resultado…";
+  const sc = scores();
+  // Se guarda el contacto en el panel; si falla, igual se muestra el resultado.
+  try {
+    await Promise.race([
+      fetch(CONFIG.endpoint, {method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({producto:CONFIG.producto, nombre:name, email:email})}),
+      new Promise(r => setTimeout(r, 4000))
+    ]);
+  } catch (err) { console.warn("No se pudo guardar el contacto", err); }
+  px("track", "Lead", {content_name: "Test protector", content_category: W[sc[0][0]].prot});
+  renderRes(name, sc);
+});
+
+function renderRes(name, sc){
+  const p = W[sc[0][0]], s = W[sc[1][0]];
+  const first = esc(name.split(" ")[0]);
+  $("s-res").innerHTML =
+    "<span class='kick'>" + first + ", el protector que más te acompaña hoy es</span>" +
+    "<h2>" + esc(p.prot) + "</h2>" +
+    "<p class='sub'>" + esc(p.sub) + "</p>" +
+    "<span class='apr'>Lo que aprendiste: " + esc(p.n) + "</span>" +
+    "<p class='mirror'>" + esc(p.mirror) + "</p>" +
+    "<div class='cards'>" +
+      "<div class='c'><small>Cómo te protege</small><p>" + esc(p.protTxt) + "</p></div>" +
+      "<div class='c'><small>Una reacción que quizá reconozcas</small><p>" + esc(p.reac) + "</p></div>" +
+    "</div>" +
+    "<div class='second'><p><strong>También aparece " + esc(s.prot) + ", que aprendió a cuidarte " + esc(s.cuida) + ".</strong> " + esc(s.sec) + "</p></div>" +
+    "<div class='regalo'>" +
+      "<div class='ico' aria-hidden='true'><svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='#B8964F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='8' width='18' height='4' rx='1'/><path d='M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/><path d='M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5'/></svg></div>" +
+      "<div><h3>Un regalo para ti</h3>" +
+      "<p>Únete al grupo de WhatsApp de Eli y recibe gratis la guía <strong>«" + esc(CONFIG.guia) + "»</strong>, para seguir cuidando lo que hoy descubriste. La encuentras en el mensaje fijado del grupo.</p>" +
+      "<a class='wa' id='btn-grupo' href='" + CONFIG.grupo + "' target='_blank' rel='noopener'>" +
+        "<svg width='20' height='20' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.33 4.99L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.24h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm4.52 12.02c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.13-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.85.83-.85 2.02 0 1.2.87 2.35 1 2.51.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.08.15-1.18-.07-.11-.23-.17-.48-.29Z'/></svg>" +
+        "Unirme al grupo</a>" +
+      "<small>Es gratis. Puedes salir cuando quieras.</small></div>" +
+    "</div>" +
+    "<div class='lock'><h3>Lo que tu resultado todavía no te muestra</h3>" +
+      "<div class='lk'><span>Qué teme tu protector y por qué sigue tan alerta</span><em>En el taller</em></div>" +
+      "<div class='lk'><span>Cómo aparece en tus relaciones y en tu forma de amar</span><em>En el taller</em></div>" +
+      "<div class='lk'><span>Cómo se combinan tus dos protectores</span><em>En el taller</em></div>" +
+      "<div class='lk'><span>El camino para volver a ti</span><em>En el taller</em></div>" +
+    "</div>" +
+    "<div class='cta'><img src='eli.webp' width='560' height='700' alt='Elizabet García Duque' loading='lazy'>" +
+      "<div class='in'><span class='ey'>Taller en vivo</span><h3>Esto se trabaja en «Volver a ti»</h3>" +
+      "<p>Un taller en vivo de 90 minutos para conocer a tu protector y empezar a responder desde otro lugar. Sábado 12 de diciembre, 1:00 p. m. hora Colombia, por Google Meet. Queda grabado.</p>" +
+      "<a href='" + CONFIG.taller + "' target='_blank' rel='noopener'>Quiero ir al taller</a></div></div>" +
+    "<p class='foot'>Este resultado es una invitación a mirarte, no un diagnóstico. Todas las personas tenemos algo de cada protector; aquí ves cuál se asoma con más fuerza en este momento.</p>";
+  $("btn-grupo").addEventListener("click", () => px("trackCustom", "UnirseGrupoWhatsApp"));
+  show("s-res");
+}
+}
+</script>
+</body>
+</html>
