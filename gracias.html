@@ -97,7 +97,7 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
     <p class="eyebrow">Tu pago no se completó</p>
     <h1>No te preocupes, lo resolvemos.</h1>
     <p>¿Tu tarjeta no pasó o no te deja pagar desde Instagram? Ábrelo en tu navegador, paga con Wompi o escríbeme por WhatsApp y te envío otra forma de pago.</p>
-    <button type="button" id="pagar-wompi" class="wa-btn" style="display:none; width:100%; border:none; cursor:pointer; background:linear-gradient(155deg,#2c3e6b,#1b2a4e); box-shadow:none;">Pagar con Wompi (en pesos)</button>
+    <button type="button" id="pagar-wompi" class="wa-btn" style="display:none; width:100%; border:none; cursor:pointer; background:linear-gradient(155deg,#2c3e6b,#1b2a4e); box-shadow:none;">Pagar con Wompi</button>
     <p id="pagar-wompi-error" style="display:none;"></p>
     <a class="wa-btn" href="https://wa.me/573004145891?text=Hola%20Elizabet%2C%20intent%C3%A9%20pagar%20mi%20sesi%C3%B3n%20y%20la%20tarjeta%20no%20pas%C3%B3.%20%C2%BFMe%20env%C3%ADas%20otra%20forma%20de%20pago%3F" target="_blank" rel="noopener">Escribir a Elizabet por WhatsApp</a>
     <p class="wa-numero">+57 300 414 5891</p>
@@ -141,7 +141,7 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
             window.location.href = d.url;
           }).catch(function () {
             btn.disabled = false;
-            btn.textContent = 'Pagar con Wompi (en pesos)';
+            btn.textContent = 'Pagar con Wompi';
             err.textContent = 'No pudimos abrir Wompi. Escríbeme por WhatsApp y te envío el link.';
             err.style.display = '';
           });
