@@ -1565,7 +1565,11 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
       </div>
 
       <div id="modal-pago-fallback" style="display:none;">
-        <p style="font-size:14px; color:var(--text); margin:0;">Se abrió una ventana nueva para pagar con tarjeta. Si tu banco la rechaza, escríbenos por WhatsApp y te ayudamos:</p>
+        <p style="font-size:14px; color:var(--text); margin:0;">Se abrió una ventana nueva para pagar con tarjeta. Si estás en Estados Unidos, en el celular cambia el <strong>+57</strong> por <strong>+1</strong>.</p>
+        <p style="font-size:14px; color:var(--text); margin:14px 0 0 0;">¿Tu tarjeta no pasó? Paga con Wompi (en pesos colombianos):</p>
+        <button type="button" id="modal-pago-wompi" style="width:100%; margin-top:10px; padding:12px; border:none; border-radius:10px; background:var(--navy-deep); color:#fff; font-weight:700; font-size:15px; cursor:pointer;">Pagar con Wompi</button>
+        <p id="modal-pago-wompi-error" style="display:none; color:var(--navy-deep); font-size:12.5px; margin:6px 0 0 0;"></p>
+        <p style="font-size:13.5px; color:var(--text-faint); margin:14px 0 0 0;">O escríbenos por WhatsApp y te ayudamos:</p>
         <a href="https://wa.me/573004145891?text=Hola%20Elizabet%2C%20mi%20banco%20rechaz%C3%B3%20el%20pago%2C%20%C2%BFme%20ayudas%3F" target="_blank" rel="noopener" style="display:block; text-align:center; width:100%; box-sizing:border-box; margin-top:14px; padding:12px; border:1px solid var(--navy); border-radius:10px; background:#fff; color:var(--navy-deep); font-weight:600; font-size:15px; text-decoration:none;">Escribir por WhatsApp</a>
       </div>
     </div>
@@ -1578,7 +1582,10 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
     // tiene el contacto pase lo que pase con el pago. Solo Bold (23-sep-2026:
     // se quitó el respaldo de PayPal — Fernanda reportó que no funcionaba).
     (function () {
-      var ENDPOINT_BOLD = 'https://panel-terapeutas.vercel.app/api/public/bold-link';
+      // Dominio propio de Eli (9-dic-2026): algunas redes de Colombia no llegan a panel-terapeutas.vercel.app.
+      var ENDPOINT_BOLD = 'https://taller.psicologaelizabetgarciad.com/api/public/bold-link';
+      // Plan B cuando Bold rechaza la tarjeta (la mayoría de clientas pagan desde EE. UU.).
+      var ENDPOINT_WOMPI = 'https://taller.psicologaelizabetgarciad.com/api/public/wompi-link';
 
       // Valor real de cada producto, para mandarle el monto correcto a Meta
       // (Pixel + API de Conversiones) — no hay forma confiable de leerlo del
@@ -1651,6 +1658,8 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
         error.style.display = 'none';
         btnContinuar.disabled = true;
         btnContinuar.textContent = 'Preparando tu pago…';
+        // Para ofrecer Wompi en la página de gracias si Bold rechaza el pago.
+        try { localStorage.setItem('pago_eli', JSON.stringify({ producto: productoActual, nombre: nombre, telefono: telefono })); } catch (e) {}
 
         // Abrimos la pestaña YA (en el mismo clic) y la redirigimos cuando llegue
         // el link. En móvil (Safari/Chrome), un window.open() después de esperar
@@ -1686,6 +1695,29 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
           .finally(function () {
             form.style.display = 'none';
             fallback.style.display = 'block';
+          });
+      });
+
+      var btnWompi = document.getElementById('modal-pago-wompi');
+      var errorWompi = document.getElementById('modal-pago-wompi-error');
+      btnWompi.addEventListener('click', function () {
+        btnWompi.disabled = true;
+        btnWompi.textContent = 'Preparando tu pago…';
+        errorWompi.style.display = 'none';
+        var pestana = window.open('', '_blank'); // en el mismo clic, para que el celular no la bloquee
+        pedirLink(ENDPOINT_WOMPI, { producto: productoActual, nombre: inputNombre.value.trim(), telefono: inputTelefono.value.trim() })
+          .then(function (data) {
+            if (!data || !data.url) throw new Error((data && data.error) || 'sin url');
+            if (pestana) { pestana.location = data.url; } else { window.location.href = data.url; }
+          })
+          .catch(function () {
+            if (pestana) pestana.close();
+            errorWompi.textContent = 'No pudimos abrir Wompi. Escríbenos por WhatsApp y te enviamos el link.';
+            errorWompi.style.display = 'block';
+          })
+          .finally(function () {
+            btnWompi.disabled = false;
+            btnWompi.textContent = 'Pagar con Wompi';
           });
       });
     })();
