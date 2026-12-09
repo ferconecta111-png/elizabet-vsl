@@ -1627,12 +1627,18 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
         btnContinuar.textContent = 'Continuar a pagar';
       }
 
+      // Máximo 10 s por pasarela: si el servidor no contesta, se pasa a la
+      // siguiente opción en vez de dejar la pestaña de pago en blanco.
       function pedirLink(endpoint, datos) {
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var reloj = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
         return fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(datos),
-        }).then(function (res) { return res.json(); });
+          signal: ctrl ? ctrl.signal : undefined,
+        }).then(function (res) { return res.json(); })
+          .finally(function () { if (reloj) clearTimeout(reloj); });
       }
 
       document.querySelectorAll('[data-producto-bold]').forEach(function (btn) {
