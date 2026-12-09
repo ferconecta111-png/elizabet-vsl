@@ -96,53 +96,91 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
   <div class="card" id="pago-no-aprobado" style="display:none;">
     <p class="eyebrow">Tu pago no se completó</p>
     <h1>No te preocupes, lo resolvemos.</h1>
-    <p>¿Tu tarjeta no pasó o no te deja pagar desde Instagram? Ábrelo en tu navegador, paga con Wompi o escríbeme por WhatsApp y te envío otra forma de pago.</p>
-    <button type="button" id="pagar-wompi" class="wa-btn" style="display:none; width:100%; border:none; cursor:pointer; background:linear-gradient(155deg,#2c3e6b,#1b2a4e); box-shadow:none;">Pagar con Wompi</button>
+    <p>¿Tu tarjeta no pasó o no te deja pagar desde Instagram? Ábrelo en tu navegador, prueba la otra opción de pago o escríbeme por WhatsApp y te envío otra forma de pago.</p>
+    <button type="button" id="pagar-wompi" class="wa-btn" style="display:none; width:100%; border:none; cursor:pointer; background:linear-gradient(155deg,#2c3e6b,#1b2a4e); box-shadow:none;">Pagar</button>
     <p id="pagar-wompi-error" style="display:none;"></p>
     <a class="wa-btn" href="https://wa.me/573004145891?text=Hola%20Elizabet%2C%20intent%C3%A9%20pagar%20mi%20sesi%C3%B3n%20y%20la%20tarjeta%20no%20pas%C3%B3.%20%C2%BFMe%20env%C3%ADas%20otra%20forma%20de%20pago%3F" target="_blank" rel="noopener">Escribir a Elizabet por WhatsApp</a>
     <p class="wa-numero">+57 300 414 5891</p>
   </div>
   <script>
     (function () {
+      var PANEL = 'https://taller.psicologaelizabetgarciad.com/api/public/';
+      var card = document.querySelector('.card:not(#pago-no-aprobado)');
+      var cardNo = document.getElementById('pago-no-aprobado');
+      var textoOk = card ? card.querySelector('p:not(.eyebrow)') : null;
+      function datosPago() {
+        try { return JSON.parse(localStorage.getItem('pago_eli') || 'null'); } catch (e) { return null; }
+      }
+      function mostrarNoAprobado(otraPasarela) {
+        if (card) card.style.display = 'none';
+        cardNo.style.display = '';
+        document.title = 'Tu pago no se completó — Elizabet García Duque';
+        ofrecerOtroPago(otraPasarela);
+      }
       try {
         var q = new URLSearchParams(location.search);
         var st = (q.get('bold-tx-status') || '').toLowerCase();
-        if (st && st !== 'approved') {
-          var ok = document.querySelector('.card:not(#pago-no-aprobado)');
-          if (ok) ok.style.display = 'none';
-          document.getElementById('pago-no-aprobado').style.display = '';
-          document.title = 'Tu pago no se completó — Elizabet García Duque';
-          ofrecerWompi();
-        }
-        // Vuelve de Wompi: el aviso de Wompi confirma el pago; aquí no se sabe si se aprobó.
-        if (q.get('pasarela') === 'wompi') {
+        var pasarela = q.get('pasarela') || '';
+        // Bold devolvió un pago no aprobado: se ofrece Wompi.
+        if (st && st !== 'approved') mostrarNoAprobado('wompi');
+        // Vuelve de Wompi (9-dic-2026). Wompi agrega ?id=<transacción>; si lo
+        // pega con «?» a la URL, llega dentro de pasarela («wompi?id=…»).
+        if (pasarela.indexOf('wompi') === 0) {
+          var m = pasarela.match(/[?&]id=([^&]+)/);
+          var idTx = q.get('id') || (m ? decodeURIComponent(m[1]) : '');
           document.querySelector('.eyebrow').textContent = 'Pago con Wompi';
-          document.querySelector('h1').textContent = '¡Gracias por tu pago!';
-          var p = document.querySelector('.card p:not(.eyebrow)');
-          if (p) p.textContent = 'Si tu pago se aprobó, Wompi te envía el comprobante a tu correo. Escríbele a Elizabet para agendar tu sesión. Si no se aprobó, no se hizo ningún cobro.';
+          document.querySelector('h1').textContent = 'Estamos confirmando tu pago…';
+          if (textoOk) textoOk.textContent = 'Esto tarda unos segundos. No cierres esta página.';
+          var neutro = function () {
+            document.querySelector('h1').textContent = '¡Gracias por tu pago!';
+            if (textoOk) textoOk.textContent = 'Si tu pago se aprobó, Wompi te envía el comprobante a tu correo. Escríbele a Elizabet para agendar tu sesión. Si no se aprobó, no se hizo ningún cobro.';
+          };
+          // El estado lo guarda el panel cuando Wompi le avisa (webhook): se pregunta hasta 8 veces.
+          var intentos = 0;
+          var preguntar = function () {
+            if (!/^[\w-]{5,80}$/.test(idTx)) return neutro();
+            fetch(PANEL + 'wompi-estado?id=' + encodeURIComponent(idTx), { cache: 'no-store' })
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                var e = d && d.estado;
+                if (e === 'aprobado') {
+                  document.querySelector('.eyebrow').textContent = 'Pago confirmado';
+                  document.querySelector('h1').textContent = '¡Gracias! Ya recibimos tu pago.';
+                  if (textoOk) textoOk.textContent = 'Wompi te envía el comprobante a tu correo. El siguiente paso es escribirle directo a Elizabet para agendar tu sesión, a tu ritmo.';
+                  return;
+                }
+                if (e === 'rechazado' || e === 'anulado') return mostrarNoAprobado('bold');
+                if (++intentos < 8) return setTimeout(preguntar, 3000);
+                neutro();
+              })
+              .catch(function () { if (++intentos < 8) setTimeout(preguntar, 3000); else neutro(); });
+          };
+          preguntar();
         }
       } catch (e) {}
 
-      // Plan B (9-dic-2026): si Bold rechazó, pagar el mismo producto con Wompi.
-      function ofrecerWompi() {
-        var datos = null;
-        try { datos = JSON.parse(localStorage.getItem('pago_eli') || 'null'); } catch (e) {}
+      // Otra forma de pagar el mismo producto: Wompi si falló Bold, y Bold
+      // (cobra directo en dólares) si falló Wompi.
+      function ofrecerOtroPago(cual) {
+        var datos = datosPago();
         if (!datos || !datos.producto) return;
         var btn = document.getElementById('pagar-wompi');
         var err = document.getElementById('pagar-wompi-error');
+        var etiqueta = cual === 'bold' ? 'Pagar en dólares' : 'Pagar con tarjeta (Wompi)';
+        btn.textContent = etiqueta;
         btn.style.display = '';
         btn.addEventListener('click', function () {
           btn.disabled = true;
           btn.textContent = 'Preparando tu pago…';
-          fetch('https://taller.psicologaelizabetgarciad.com/api/public/wompi-link', {
+          fetch(PANEL + (cual === 'bold' ? 'bold-link' : 'wompi-link'), {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos),
           }).then(function (r) { return r.json(); }).then(function (d) {
             if (!d || !d.url) throw new Error('sin url');
             window.location.href = d.url;
           }).catch(function () {
             btn.disabled = false;
-            btn.textContent = 'Pagar con Wompi';
-            err.textContent = 'No pudimos abrir Wompi. Escríbeme por WhatsApp y te envío el link.';
+            btn.textContent = etiqueta;
+            err.textContent = 'No pudimos abrir el pago. Escríbeme por WhatsApp y te envío el link.';
             err.style.display = '';
           });
         });
