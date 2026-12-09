@@ -1565,10 +1565,10 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
       </div>
 
       <div id="modal-pago-fallback" style="display:none;">
-        <p style="font-size:14px; color:var(--text); margin:0;">Se abrió una ventana nueva para pagar con tarjeta. Si estás en Estados Unidos, en el celular cambia el <strong>+57</strong> por <strong>+1</strong>.</p>
-        <p style="font-size:14px; color:var(--text); margin:14px 0 0 0;">¿Tu tarjeta no pasó? Paga con Wompi. Verás el valor en pesos colombianos; toca la flechita junto al monto para verlo en dólares.</p>
-        <button type="button" id="modal-pago-wompi" style="width:100%; margin-top:10px; padding:12px; border:none; border-radius:10px; background:var(--navy-deep); color:#fff; font-weight:700; font-size:15px; cursor:pointer;">Pagar con Wompi</button>
-        <p id="modal-pago-wompi-error" style="display:none; color:var(--navy-deep); font-size:12.5px; margin:6px 0 0 0;"></p>
+        <p style="font-size:14px; color:var(--text); margin:0;">Se abrió una ventana nueva para pagar con Wompi. Verás el valor en pesos colombianos: toca la <strong>flechita junto al monto</strong> para verlo en dólares.</p>
+        <p style="font-size:14px; color:var(--text); margin:14px 0 0 0;">¿Tu tarjeta no pasó? Prueba pagando en dólares con Bold:</p>
+        <button type="button" id="modal-pago-bold" style="width:100%; margin-top:10px; padding:12px; border:none; border-radius:10px; background:var(--navy-deep); color:#fff; font-weight:700; font-size:15px; cursor:pointer;">Pagar con Bold</button>
+        <p id="modal-pago-bold-error" style="display:none; color:var(--navy-deep); font-size:12.5px; margin:6px 0 0 0;"></p>
         <p style="font-size:13.5px; color:var(--text-faint); margin:14px 0 0 0;">O escríbenos por WhatsApp y te ayudamos:</p>
         <a href="https://wa.me/573004145891?text=Hola%20Elizabet%2C%20mi%20banco%20rechaz%C3%B3%20el%20pago%2C%20%C2%BFme%20ayudas%3F" target="_blank" rel="noopener" style="display:block; text-align:center; width:100%; box-sizing:border-box; margin-top:14px; padding:12px; border:1px solid var(--navy); border-radius:10px; background:#fff; color:var(--navy-deep); font-weight:600; font-size:15px; text-decoration:none;">Escribir por WhatsApp</a>
       </div>
@@ -1579,8 +1579,9 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
     // Los links de pago de Bold son de un solo uso: se agotan apenas alguien
     // paga. Cada clic pide uno nuevo a panel-terapeutas (propio de Fernanda).
     // Antes de mandar a pagar, pedimos nombre+teléfono en un modal — así se
-    // tiene el contacto pase lo que pase con el pago. Solo Bold (23-sep-2026:
-    // se quitó el respaldo de PayPal — Fernanda reportó que no funcionaba).
+    // tiene el contacto pase lo que pase con el pago. Desde el 9-dic-2026 el
+    // principal es Wompi (cuenta de Eli, cobra en COP con la TRM del día) y Bold
+    // queda de segunda opción; si Wompi no responde, se cae a Bold.
     (function () {
       // Dominio propio de Eli (9-dic-2026): algunas redes de Colombia no llegan a panel-terapeutas.vercel.app.
       var ENDPOINT_BOLD = 'https://taller.psicologaelizabetgarciad.com/api/public/bold-link';
@@ -1681,10 +1682,16 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
           }, { eventID: eventId });
         }
 
-        pedirLink(ENDPOINT_BOLD, {
+        // Wompi es el principal (Fer, 9-dic-2026). Si no responde, Bold; si tampoco, el link fijo de Bold.
+        var datosPago = {
           producto: productoActual, nombre: nombre, telefono: telefono,
           fbp: leerCookie('_fbp'), fbc: leerCookie('_fbc'), eventId: eventId,
-        })
+        };
+        pedirLink(ENDPOINT_WOMPI, datosPago)
+          .then(function (data) {
+            if (data && data.url) return data;
+            return pedirLink(ENDPOINT_BOLD, datosPago);
+          }, function () { return pedirLink(ENDPOINT_BOLD, datosPago); })
           .then(function (data) {
             var url = (data && data.url) ? data.url : hrefRespaldo;
             if (pestana) { pestana.location = url; } else { window.location.href = url; }
@@ -1698,26 +1705,25 @@ src="https://www.facebook.com/tr?id=3452029298301201&ev=PageView&noscript=1"
           });
       });
 
-      var btnWompi = document.getElementById('modal-pago-wompi');
-      var errorWompi = document.getElementById('modal-pago-wompi-error');
-      btnWompi.addEventListener('click', function () {
-        btnWompi.disabled = true;
-        btnWompi.textContent = 'Preparando tu pago…';
-        errorWompi.style.display = 'none';
+      // Segunda opción: Bold, en dólares.
+      var btnBold = document.getElementById('modal-pago-bold');
+      var errorBold = document.getElementById('modal-pago-bold-error');
+      btnBold.addEventListener('click', function () {
+        btnBold.disabled = true;
+        btnBold.textContent = 'Preparando tu pago…';
+        errorBold.style.display = 'none';
         var pestana = window.open('', '_blank'); // en el mismo clic, para que el celular no la bloquee
-        pedirLink(ENDPOINT_WOMPI, { producto: productoActual, nombre: inputNombre.value.trim(), telefono: inputTelefono.value.trim() })
+        pedirLink(ENDPOINT_BOLD, { producto: productoActual, nombre: inputNombre.value.trim(), telefono: inputTelefono.value.trim() })
           .then(function (data) {
-            if (!data || !data.url) throw new Error((data && data.error) || 'sin url');
-            if (pestana) { pestana.location = data.url; } else { window.location.href = data.url; }
+            var url = (data && data.url) ? data.url : hrefRespaldo;
+            if (pestana) { pestana.location = url; } else { window.location.href = url; }
           })
           .catch(function () {
-            if (pestana) pestana.close();
-            errorWompi.textContent = 'No pudimos abrir Wompi. Escríbenos por WhatsApp y te enviamos el link.';
-            errorWompi.style.display = 'block';
+            if (pestana) { pestana.location = hrefRespaldo; } else { window.location.href = hrefRespaldo; }
           })
           .finally(function () {
-            btnWompi.disabled = false;
-            btnWompi.textContent = 'Pagar con Wompi';
+            btnBold.disabled = false;
+            btnBold.textContent = 'Pagar con Bold';
           });
       });
     })();
