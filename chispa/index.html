@@ -53,10 +53,10 @@ input:focus{border-color:var(--petroleo2);outline:none}
 .btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--palo);outline-offset:3px}
 .error{display:none;color:var(--palo2);font-size:14px;margin:-4px 0 12px}
 .nota{font-size:13px;color:var(--mute);margin:12px 0 0;text-align:center}
-#listo,#grupo{display:none}
-#listo h2,#grupo h2{font-size:clamp(28px,6vw,36px);margin:0 0 10px}
-#listo p,#grupo p{margin:0 0 18px}
-#grupo{margin-top:16px;background:var(--rosa);border-color:transparent}
+#grupo{display:none}
+#grupo h2{font-size:clamp(28px,6vw,36px);margin:0 0 10px}
+#grupo p{margin:0 0 18px}
+#grupo{background:var(--rosa);border-color:transparent}
 .pie{text-align:center;font-size:13px;color:var(--mute);margin:28px 0 0}
 .pie b{font-family:Fraunces,Georgia,serif;font-weight:500;color:var(--petroleo);font-size:16px}
 .pie a{color:inherit}
@@ -90,15 +90,9 @@ input:focus{border-color:var(--petroleo2);outline:none}
     </form>
   </section>
 
-  <section class="card" id="listo" aria-live="polite">
-    <h2>¡Listo! Tu workbook ya está aquí.</h2>
-    <p>Descárgalo y guárdalo: puedes escribir en él desde tu computador o imprimirlo.</p>
-    <a class="btn rosa" id="descargar" href="workbook-metodo-chispa.pdf" download="Workbook-Metodo-CHISPA.pdf" target="_blank" rel="noopener">Descargar el PDF</a>
-  </section>
-
   <section class="card" id="grupo" aria-live="polite">
-    <h2>Hay más regalos en el grupo 🎁</h2>
-    <p>Únete al grupo y recibe los próximos regalos de Elizabet.</p>
+    <h2>¡Listo! Tu workbook te espera en el grupo 🎁</h2>
+    <p>Entra al grupo de WhatsApp de Elizabet: ahí está el workbook del Método CHISPA y <b>más regalos</b> para ti.</p>
     <a class="btn" id="siguiente" href="#" target="_blank" rel="noopener">Entrar al grupo</a>
   </section>
 
@@ -107,14 +101,13 @@ input:focus{border-color:var(--petroleo2);outline:none}
 
 <script>
 (function () {
-  // Grupo de WhatsApp de Eli (el mismo del test, con la guía en el mensaje fijado). Sale después de descargar el PDF.
+  // Grupo de WhatsApp de Eli: ahí se entrega el workbook y más regalos. Sale apenas deja el correo.
   var LINK_GRUPO = 'https://chat.whatsapp.com/EIkZcprzeOgG3Uv9jYWVax';
   var ENDPOINT = 'https://taller.psicologaelizabetgarciad.com/api/public/lead-magnet';
 
   var form = document.getElementById('form');
   var btn = document.getElementById('enviar');
   var error = document.getElementById('error');
-  var listo = document.getElementById('listo');
   var grupo = document.getElementById('grupo');
   if (LINK_GRUPO) document.getElementById('siguiente').href = LINK_GRUPO;
   document.getElementById('siguiente').addEventListener('click', function () {
@@ -123,25 +116,15 @@ input:focus{border-color:var(--petroleo2);outline:none}
 
   function mostrarError(t) { error.textContent = t; error.style.display = 'block'; }
 
-  // Al tocar «Descargar el PDF» aparece la invitación al grupo.
-  document.getElementById('descargar').addEventListener('click', function () {
-    try { if (window.fbq) fbq('trackCustom', 'DescargaWorkbookChispa'); } catch (e) {}
-    setTimeout(function () {
-      if (!LINK_GRUPO) return;
-      grupo.style.display = 'block';
-      grupo.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 600);
-  });
-
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     error.style.display = 'none';
     var email = document.getElementById('email').value.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return mostrarError('Revisa tu correo, parece que falta algo.');
     btn.disabled = true;
-    btn.textContent = 'Preparando tu workbook…';
+    btn.textContent = 'Un momento…';
     try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Workbook Método CHISPA' }); } catch (e) {}
-    // Se guarda el correo en el panel; si el panel no responde en 8 s, igual se entrega el workbook.
+    // Se guarda el correo en el panel; si el panel no responde en 8 s, igual se muestra el grupo.
     var ctrl = window.AbortController ? new AbortController() : null;
     var reloj = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
     fetch(ENDPOINT, {
@@ -152,8 +135,8 @@ input:focus{border-color:var(--petroleo2);outline:none}
     }).catch(function () {}).then(function () {
       if (reloj) clearTimeout(reloj);
       document.getElementById('formulario').style.display = 'none';
-      listo.style.display = 'block';
-      listo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      grupo.style.display = 'block';
+      grupo.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 })();
