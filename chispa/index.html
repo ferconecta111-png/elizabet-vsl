@@ -53,7 +53,6 @@ input:focus{border-color:var(--petroleo2);outline:none}
 .btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--palo);outline-offset:3px}
 .error{display:none;color:var(--palo2);font-size:14px;margin:-4px 0 12px}
 .nota{font-size:13px;color:var(--mute);margin:12px 0 0;text-align:center}
-#grupo{display:none}
 #grupo h2{font-size:clamp(28px,6vw,36px);margin:0 0 10px}
 #grupo p{margin:0 0 18px}
 #grupo{background:var(--rosa);border-color:transparent}
@@ -80,66 +79,20 @@ input:focus{border-color:var(--petroleo2);outline:none}
 
   <p class="texto">Tu deseo no está roto ni es un problema que arreglar. Es una chispa que habla de cómo estás, de lo que vives y de lo que necesitas. Este workbook te guía paso a paso para escucharla, con ejercicios en los que puedes escribir desde tu computador o imprimirlos.</p>
 
-  <section class="card" id="formulario">
-    <form id="form" novalidate>
-      <label for="email">Tu correo</label>
-      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
-      <p class="error" id="error"></p>
-      <button class="btn" type="submit" id="enviar">Quiero mi workbook</button>
-      <p class="nota">Es gratis. Tus datos solo los usa Elizabet para enviarte contenido sobre este tema. <a href="/privacidad.html">Privacidad</a></p>
-    </form>
-  </section>
-
-  <section class="card" id="grupo" aria-live="polite">
-    <h2>¡Listo! Tu workbook te espera en el grupo 🎁</h2>
+  <section class="card" id="grupo">
+    <h2>Recíbelo gratis en el grupo 🎁</h2>
     <p>Entra al grupo de WhatsApp de Elizabet: ahí está el workbook del Método CHISPA y <b>más regalos</b> para ti.</p>
-    <a class="btn" id="siguiente" href="#" target="_blank" rel="noopener">Entrar al grupo</a>
+    <a class="btn" id="siguiente" href="https://chat.whatsapp.com/EIkZcprzeOgG3Uv9jYWVax" target="_blank" rel="noopener">Entrar al grupo</a>
   </section>
 
   <p class="pie"><b>Elizabet García Duque</b><br>Magíster en Psicología Clínica · <a href="https://psicologaelizabetgarciad.com/">psicologaelizabetgarciad.com</a> · @psico_elizabet</p>
 </main>
 
 <script>
-(function () {
-  // Grupo de WhatsApp de Eli: ahí se entrega el workbook y más regalos. Sale apenas deja el correo.
-  var LINK_GRUPO = 'https://chat.whatsapp.com/EIkZcprzeOgG3Uv9jYWVax';
-  var ENDPOINT = 'https://taller.psicologaelizabetgarciad.com/api/public/lead-magnet';
-
-  var form = document.getElementById('form');
-  var btn = document.getElementById('enviar');
-  var error = document.getElementById('error');
-  var grupo = document.getElementById('grupo');
-  if (LINK_GRUPO) document.getElementById('siguiente').href = LINK_GRUPO;
-  document.getElementById('siguiente').addEventListener('click', function () {
-    try { if (window.fbq) fbq('trackCustom', 'UnirseGrupoWhatsApp', { origen: 'chispa' }); } catch (e) {}
-  });
-
-  function mostrarError(t) { error.textContent = t; error.style.display = 'block'; }
-
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    error.style.display = 'none';
-    var email = document.getElementById('email').value.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return mostrarError('Revisa tu correo, parece que falta algo.');
-    btn.disabled = true;
-    btn.textContent = 'Un momento…';
-    try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Workbook Método CHISPA' }); } catch (e) {}
-    // Se guarda el correo en el panel; si el panel no responde en 8 s, igual se muestra el grupo.
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var reloj = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
-    fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ producto: 'eli_workbook_chispa', email: email }),
-      signal: ctrl ? ctrl.signal : undefined,
-    }).catch(function () {}).then(function () {
-      if (reloj) clearTimeout(reloj);
-      document.getElementById('formulario').style.display = 'none';
-      grupo.style.display = 'block';
-      grupo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-})();
+// Grupo de WhatsApp de Eli: ahí se entrega el workbook y más regalos (sin pedir correo).
+document.getElementById('siguiente').addEventListener('click', function () {
+  try { if (window.fbq) { fbq('track', 'Lead', { content_name: 'Workbook Método CHISPA' }); fbq('trackCustom', 'UnirseGrupoWhatsApp', { origen: 'chispa' }); } } catch (e) {}
+});
 </script>
 </body>
 </html>
