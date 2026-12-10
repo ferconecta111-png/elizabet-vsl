@@ -107,8 +107,8 @@ input:focus{border-color:var(--petroleo2);outline:none}
 
 <script>
 (function () {
-  // Link del grupo (pendiente: lo pasa Fer). Sale después de descargar el PDF.
-  var LINK_GRUPO = '';
+  // Grupo de WhatsApp de Eli (el mismo del test, con la guía en el mensaje fijado). Sale después de descargar el PDF.
+  var LINK_GRUPO = 'https://chat.whatsapp.com/EIkZcprzeOgG3Uv9jYWVax';
   var ENDPOINT = 'https://taller.psicologaelizabetgarciad.com/api/public/lead-magnet';
 
   var form = document.getElementById('form');
@@ -117,6 +117,9 @@ input:focus{border-color:var(--petroleo2);outline:none}
   var listo = document.getElementById('listo');
   var grupo = document.getElementById('grupo');
   if (LINK_GRUPO) document.getElementById('siguiente').href = LINK_GRUPO;
+  document.getElementById('siguiente').addEventListener('click', function () {
+    try { if (window.fbq) fbq('trackCustom', 'UnirseGrupoWhatsApp', { origen: 'chispa' }); } catch (e) {}
+  });
 
   function mostrarError(t) { error.textContent = t; error.style.display = 'block'; }
 
