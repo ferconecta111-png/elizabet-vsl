@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Tu regalo · Volver a ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#3F6470;color:#FDFAF3;font:17px/1.55 Manrope,system-ui,sans-serif;text-align:center;padding:28px}
+main{max-width:30em}h1{font:600 clamp(28px,7vw,40px)/1.15 Fraunces,Georgia,serif;margin:0 0 12px}p{color:#D7E4E7;margin:0 0 22px}
+a{display:inline-block;background:#FDFAF3;color:#3F6470;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px}a:focus-visible{outline:3px solid #F3E1DE;outline-offset:3px}
+audio{display:block;width:100%;margin:26px 0 0}small{display:block;margin-top:22px;color:#D7E4E7;font-size:14px}</style></head>
+<body><main><h1 id="t">Tu regalo</h1><p id="p">La descarga empieza sola. Si no empieza, toca el botón.</p><a id="a" href="#">Descargar</a><div id="m"></div><small>En iPhone queda en la app Archivos, carpeta Descargas.</small></main>
+<script>
+{
+const F={'meditacion':['meditacion-raices.mp3','Meditación Raíces'],'plan':['plan-7-dias.pdf','Después del taller · Plan de 7 días'],'rechazo':['protector-rechazo.pdf','7 días · Rechazo'],'abandono':['protector-abandono.pdf','7 días · Abandono'],'humillacion':['protector-humillacion.pdf','7 días · Humillación'],'traicion':['protector-traicion.pdf','7 días · Traición'],'injusticia':['protector-injusticia.pdf','7 días · Injusticia'],'cartas':['cartas-para-volver-a-ti.pdf','Cartas para volver a ti'],'fondo-1':['fondo-1.png','Fondo de pantalla 1'],'fondo-2':['fondo-2.png','Fondo de pantalla 2'],'fondo-3':['fondo-3.png','Fondo de pantalla 3']};
+const k=new URLSearchParams(location.search).get('r'),g=Object.hasOwn(F,k||'')?F[k]:F.meditacion,u=g[0]+'?d=1',a=document.getElementById('a');
+document.getElementById('t').textContent=g[1];a.href=u;a.download=g[1]+' - Elizabet García Duque'+g[0].slice(g[0].lastIndexOf('.'));
+if(g[0].endsWith('.mp3')){const m=document.createElement('audio');m.controls=true;m.preload='none';m.src=u;document.getElementById('m').append(m)}
+addEventListener('load',()=>setTimeout(()=>a.click(),500));
+}
+</script></body></html>
